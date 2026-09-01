@@ -32,7 +32,6 @@ imports:
 - [Hugolify Netlify CMS](/docs/cms/netlify-cms/) {{< badge text="Not available" state="danger" >}}
 - [Hugolify Sveltia CMS](/docs/cms/sveltia-cms/) {{< badge text="Not available" state="danger" >}}
 
-
 ## Example
 
 - {{< blank_link link="https://demo.hugolify.io/jobs/tags/" text="Demo visual renderer" >}}

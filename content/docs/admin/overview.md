@@ -3,6 +3,7 @@ title: Overview
 description: What Hugolify Admin does, and how
 weight: 1
 icon: book
+large: true
 seo:
   title: Hugolify Admin overview
 ---

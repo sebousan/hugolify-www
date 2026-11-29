@@ -10,6 +10,7 @@ status:
   text: Archived
   state: light
 ---
+{{< badge text="Version 2" state="dark" >}}
 {{< badge text="Available in production" state="success" >}}
 {{< badge text="Archived CMS" state="light" >}}
 

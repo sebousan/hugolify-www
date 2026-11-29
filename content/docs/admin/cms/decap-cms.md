@@ -7,6 +7,7 @@ image:
 seo:
   description: Simplify your Decap CMS setup with Hugolify’s easy-to-use configuration builder.
 ---
+{{< badge text="Version 3" state="dark" >}}
 {{< badge text="Available in production" state="success" >}}
 {{< badge text="Maintained CMS" state="success" >}}
 

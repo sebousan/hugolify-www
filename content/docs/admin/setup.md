@@ -116,7 +116,8 @@ admin:
     video_media_folder: '/static/assets/videos'
     video_public_folder: '/assets/videos'
 
-    # Optional cloud settings, for Decap, Netlify and Sveltia CMS
+    # Optional cloud settings: Cloudinary or Uploadcare for Decap, Netlify and Sveltia CMS,
+    # a bucket for Sveltia CMS and Pages CMS, see Cloud media below
     cloud:
       name: cloudinary # or uploadcare
       cloud_name: # your cloudinary cloud name
@@ -156,6 +157,36 @@ A collection can have folders of its own, see [Media folders of a collection](/d
 Cloudinary and Uploadcare replace the media library of Decap, Netlify and Sveltia CMS. Sveltia CMS also takes a list of services under `cloud`, and offers each of them.
 
 {{< button url="/docs/getting-started/cloud/" text="See cloud" >}}
+
+#### Bucket
+
+{{< badge text="New in v2" state="success" >}} {{< badge text="Sveltia CMS and Pages CMS" state="warning" >}}
+
+An S3-compatible bucket, AWS S3 (`aws_s3`) or Cloudflare R2 (`cloudflare_r2`), keeps the media out of the repository. Describe it once in the list, for both CMS:
+
+{{< alert text="`/config/_default/params.yaml`" state="light" >}}
+
+```yml
+admin:
+  media:
+    cloud:
+      - name: cloudflare_r2 # or aws_s3
+        access_key_id: # the key ID, editors type the secret in the CMS
+        bucket: my-bucket
+        account_id: # Cloudflare R2, or region for AWS S3
+        public_url: https://media.example.com
+        prefix: uploads/
+        default: true # Sveltia CMS opens the bucket first
+        storage: website-assets # Pages CMS, the ID of its cloud storage connection
+```
+
+- Sveltia CMS reads every key but `storage`, as its documentation for {{< blank_link link="https://sveltiacms.app/docs/media/amazon-s3" text="AWS S3" >}} and {{< blank_link link="https://sveltiacms.app/docs/media/cloudflare-r2" text="Cloudflare R2" >}} lists them.
+- Pages CMS, hosted with a Pro plan, needs a cloud storage connection made in its interface, whose ID goes in `storage`. Its libraries then store the files under `prefix` and write `public_url` followed by the prefix into the content, the URLs Sveltia CMS writes.
+- Decap and Netlify CMS have no bucket: they keep the first Cloudinary or Uploadcare service of the list.
+
+{{< alert-block title="Showing these images" state="info" >}}
+A bucket served by Cloudflare, with its transformations turned on and its URL declared in `image.cloudflare`, has its images resized on the fly, see [Cloudflare](/docs/codes/partials/image/#cloudflare). The images of any other bucket are downloaded at build time and resized like those of the repository, see [Remote images](/docs/codes/partials/image/#remote-images).
+{{< /alert-block >}}
 
 ### Resampling filter
 

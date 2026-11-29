@@ -71,8 +71,39 @@ The provider is told by the URL of the image:
 - {{< blank_link link="https://uploadcare.com/" text="Uploadcare" >}}
 - {{< blank_link link="https://unsplash.com/" text="Unsplash" >}}, for the stock photos inserted by Sveltia CMS, resized on the fly by {{< blank_link link="https://docs.imgix.com/apis/rendering" text="Imgix" >}}
 - {{< blank_link link="https://picsum.photos/" text="Lorem Picsum" >}}, for the stock photos inserted by Sveltia CMS, sized through their URL and always cropped around the center
+- {{< blank_link link="https://developers.cloudflare.com/images/optimization/transformations/" text="Cloudflare" >}}, for the images of a zone where Cloudflare transforms images by URL, such as the custom domain of an R2 bucket, resized on the fly
+- Any other image URL, such as a bucket without an image service or an image inserted by its URL: Hugo downloads it at build time and processes it as an image of the repository, see [Remote images](#remote-images)
 
 {{< button url="/docs/admin/cms/sveltia-cms/#stock-photos" text="See stock photos in Sveltia CMS" >}}
+
+### Cloudflare
+
+{{< badge text="New in v2" state="success" >}}
+
+Declare the zones whose images Cloudflare transforms, by their public URL:
+
+{{< alert text="`/config/_default/params.yaml`" state="light" >}}
+
+```yml
+image:
+  cloudflare: [https://media.example.com]
+```
+
+Turn the transformations on for that zone in the Cloudflare dashboard (*Images*, *Transformations*). Every size is then requested as `/cdn-cgi/image/width=…,format=auto/…`, the format negotiated per browser, and Cloudflare serves the source itself when a transformation fails. An SVG is served as it is, without its dimensions. An image of a host left out of the list is read as an image of the repository.
+
+{{< button url="/docs/admin/setup/#bucket" text="See buckets in the CMS" >}}
+
+### Remote images
+
+{{< badge text="New in v2" state="success" >}}
+
+An image URL no provider above reads is downloaded once by Hugo, then resized like an image of the repository, WebP and AVIF included. The site serves its own copies, published under `/images/remote/`; nothing is added to the repository.
+
+- Hugo keeps the downloads in its cache, which Netlify keeps between builds: each image is fetched once.
+- That cache never expires by default. An image replaced at the same URL keeps its old copy until the cache is cleared, or until it expires after the `maxAge` set in the site configuration (`caches.getresource.maxAge`, e.g. `24h`).
+- An SVG is served from its URL, and so is an image Hugo cannot download or process (a missing file, an unknown format), with a warning whose ID, `image-getremote`, can go in `ignoreLogs`.
+
+For many images, a service that resizes them on the fly, such as Cloudflare above, keeps the builds short.
 
 ## Related link
 

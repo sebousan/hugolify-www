@@ -10,6 +10,7 @@ status:
   text: Beta
   state: secondary
 ---
+{{< badge text="Version 3" state="dark" >}}
 {{< badge text="Not available in production" state="danger" >}}
 {{< badge text="Maintained CMS" state="success" >}}
 {{< badge text="Beta" state="secondary" >}}

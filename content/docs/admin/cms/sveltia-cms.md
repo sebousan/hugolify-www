@@ -10,6 +10,7 @@ status:
   text: Preferred CMS
   state: primary
 ---
+{{< badge text="Version 5" state="dark" >}}
 {{< badge text="Available in production" state="success" >}}
 {{< badge text="Maintained CMS" state="success" >}}
 {{< badge text="Preferred CMS" state="primary" >}}

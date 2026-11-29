@@ -48,8 +48,15 @@
       }
 
       h1 span span {
-        /* One step per name, 7 steps in the loop. */
+        /* One step per name, 7 steps in the loop, which starts once the
+           intro has played.
+           The calc() live in custom properties, not in the animation below:
+           Hugo's minifier reads a declaration set straight in a nested
+           @media as a selector, drops the spaces around `+`, and the invalid
+           calc() voids the whole animation in production. */
         --home-hero-cms-step: calc(8s / 7);
+        --home-hero-cms-loop-duration: calc(7 * var(--home-hero-cms-step));
+        --home-hero-cms-loop-delay: calc(2s + var(--home-hero-cms-step));
         display: inline-flex;
         flex-direction: column;
 
@@ -58,7 +65,7 @@
         @media (prefers-reduced-motion: no-preference) {
           animation:
             home-hero-cms-intro var(--home-hero-cms-step) 2s forwards,
-            home-hero-cms-loop calc(7 * var(--home-hero-cms-step)) calc(2s + var(--home-hero-cms-step)) infinite;
+            home-hero-cms-loop var(--home-hero-cms-loop-duration) var(--home-hero-cms-loop-delay) infinite;
         }
       }
 

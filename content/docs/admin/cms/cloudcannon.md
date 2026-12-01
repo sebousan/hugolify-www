@@ -16,7 +16,7 @@ status:
 
 {{< alert-block title="Warning: Not supported features" state="warning" >}}
 - i18n structure
-- Map Widget
+- Map widget: a [`coordinates` object](#map-and-coordinates) replaces it
 {{< /alert-block >}}
 
 ## Enable CloudCannon
@@ -90,6 +90,10 @@ admin:
           - key: persons_expertises
           - key: description
 ```
+
+## Map and coordinates
+
+CloudCannon has no map widget. The [Places](/docs/sections/places/) and [Real estates](/docs/sections/realestates/) sections, and the [Map block](/docs/blocks/map/), get a `coordinates` object with `lat` and `lng` fields instead of the location picker. The map itself is displayed the same.
 
 ## Documentation
 

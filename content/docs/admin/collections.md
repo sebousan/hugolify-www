@@ -194,6 +194,16 @@ admin:
       path: "{{slug}}" # content/posts/my-post.md rather than content/posts/my-post/_index.md
 ```
 
+A few collections save their entries another way by default. `{{slug}}` in `path` stands for the [`slug`](#add-slug) of the entry, and both are overridden as above:
+
+| Collection | `path` | `slug` | New entry |
+| --- | --- | --- | --- |
+| *posts* | `{{year}}/{{month}}/{{slug}}` | `{{year}}-{{month}}-{{day}}-{{slug}}` | `2026/11/2026-11-29-my-post.md` |
+| *jobs*, *projects* | `{{year}}/{{slug}}` | `{{year}}-{{month}}-{{day}}-{{slug}}` | `2026/2026-11-29-my-job.md` |
+| *events* | `{{year}}/{{slug}}` | `{{year}}-{{slug}}` | `2026/2026-my-event.md` |
+| *casestudies* | `{{year}}/{{slug}}` | `{{slug}}` | `2026/my-case-study.md` |
+| *services* | `{{slug}}` | `{{slug}}` | `my-service.md` |
+
 ## Media folders of a collection
 
 {{< badge text="Decap, Sveltia, Static and Netlify CMS" state="warning" >}}
@@ -483,7 +493,7 @@ The parent field differs between the two: Decap gets a custom Hugolify widget, S
 {{< /alert-block >}}
 
 {{< alert-block title="Pages CMS" state="info" >}}
-Pages CMS shows a nested collection in its tree layout, the `_index.md` of each folder standing for the folder. It has no parent field: a page stays in the folder it was created in.
+Pages CMS shows a nested collection in its tree layout, the `_index.md` of each folder standing for the folder. Each page has an *Add child* action, which creates a page inside it, whatever the `depth`. It has no parent field: a page stays under the parent it was created in.
 {{< /alert-block >}}
 
 ## The menus collection

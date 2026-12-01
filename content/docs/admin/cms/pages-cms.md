@@ -13,8 +13,8 @@ seo:
 
 {{< alert-block title="Warning: Not supported features" state="warning" >}}
 - Cloudinary and Uploadcare, a [bucket](/docs/admin/setup/#bucket) stores the media instead
-- Map Widget
-- Parent field of nested pages
+- Map widget: a [`coordinates` object](#map-and-coordinates) replaces it
+- Parent field: a [nested page](#new-entries) cannot move to another parent
 {{< /alert-block >}}
 
 ## Enable Pages CMS
@@ -78,9 +78,12 @@ Hugolify builds the `view` of each collection from the options the other CMS rea
 
 | Option | `view` key |
 | --- | --- |
-| [`summary_fields`](/docs/admin/collections/#add-summary-fields) | `fields`, with `summary` written `title` |
+| [`summary_fields`](/docs/admin/collections/#add-summary-fields) | `fields`, with `summary` written `title`. Without it, `title` and `draft`: the first column also holds the name of each folder, which a narrow one cuts short |
 | [`sortable_fields`](/docs/admin/collections/#add-sortable-fields) | `sort`, and `default` for the field sorting by default |
-| [`nested`](/docs/admin/collections/#nested-collections) of 2 and up, or a `path` ending in `/_index` (the default) | `layout: tree`, each `_index.md` standing for its folder, so the list shows pages, not folders |
+| A `path` ending in `/_index` (the default), or [`nested`](/docs/admin/collections/#nested-collections) | `node`, each `_index.md` standing for its folder, so the list shows pages, not folders |
+| [`nested`](/docs/admin/collections/#nested-collections) of 2 and up | `layout: tree`, with an *Add child* action on each page. The other collections keep the list layout, as their new entries are created at the root. The tree hides every folder without an `_index.md` in the current language, see below |
+
+A tree spans the folders of the other sections, and Pages CMS cannot keep the pages alone, as the `isPage` [`filter`](/docs/admin/collections/#add-filter) does elsewhere. So it hides the folders without an `_index.md`, with what they hold: the date folders of the posts, a section whose index only its module ships. Pages CMS reads the repository only, so give that section its own `_index.md` in the site, one per language on a multilingual site (`_index.fr.md`, `_index.en.md`), to edit it there. The entries stored right in a section that has one, like the persons of `content/persons/`, still show under it. A page missing in the current language is hidden too, with its children.
 
 ```yaml
 admin:
@@ -105,7 +108,7 @@ Pages CMS 3 lists the *menus* and *config* collections as groups in its sidebar,
 
 Pages CMS 3 names a new entry from the `path` and `slug` of its collection, so it writes the file Decap and Sveltia CMS write, such as `2026/11/2026-11-27-hello.fr.md` for a post.
 
-- A [nested collection](/docs/admin/collections/#nested-collections) creates the entry in the folder the editor is in, as a child page.
+- In a [nested collection](/docs/admin/collections/#nested-collections), the *Add child* action of a page creates the new page inside it, and *New entry* at the root. The `depth` of the collection does not limit it, and with no parent field a page stays under the parent it was created in.
 - Any other collection creates it from its root, wherever the editor is.
 - A collection stored flat, one file per entry at its root, has no folders, so Pages CMS offers no *New folder* button there.
 
@@ -125,7 +128,9 @@ The language menu of an entry shows the `label` of each Hugo language, such as *
 
 ## Exclude files
 
-Pages CMS cannot filter entries on a field value, as [`filter`](/docs/admin/collections/#add-filter) does elsewhere. Leave files out of a collection by name instead:
+Pages CMS cannot filter entries on a field value, as [`filter`](/docs/admin/collections/#add-filter) does elsewhere, so it leaves files out by name. A collection whose entries are files, such as the posts in their date folders, leaves out `_index.md`: the page of the section is edited in the *Index* collection, with its own fields. The language does not count, so `_index.fr.md` is left out too.
+
+Give a collection its own list to replace that one, or an empty list to keep every file:
 
 {{< alert text="`/config/_default/params.yaml`" state="light" >}}
 
@@ -133,14 +138,20 @@ Pages CMS cannot filter entries on a field value, as [`filter`](/docs/admin/coll
 admin:
   collections:
     posts:
-      exclude: [_index.md]
+      exclude: [_index.md, README.md]
 ```
 
-The name is compared at every level of the folder: in a [nested collection](/docs/admin/collections/#nested-collections), whose pages are all `_index.md` files, excluding it would hide every page.
+The name is compared at every level of the folder. A collection whose entries are folders, each with its `_index.md` (categories, tags, a [nested collection](/docs/admin/collections/#nested-collections)…), keeps the page of its section in the list: excluding the name would hide every entry.
 
 ## Raw markdown
 
 The rich-text editor has its own *Editor / Source* switch, so the `minimal`, `modes` and `buttons` params of the markdown fields do not apply. See [Markdown editor](/docs/admin/fields/#markdown-editor).
+
+## Map and coordinates
+
+Pages CMS has no map widget. The [Places](/docs/sections/places/) and [Real estates](/docs/sections/realestates/) sections, and the [Map block](/docs/blocks/map/), get a `coordinates` object with `lat` and `lng` fields instead of the location picker. The map itself is displayed the same.
+
+Pages CMS 3 adds a field type through a plugin, but only on a self-hosted instance, so the admin cannot rely on one.
 
 ## Documentation
 

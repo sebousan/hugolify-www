@@ -271,7 +271,7 @@ The label comes from the i18n files of the project, `admin.fields.subtitle.label
 An object lists its own fields, and lets the params change them through `GetFields`. Here the `address` field of the module:
 
 ```go-html-template
-{{- $pin := cond (or (eq site.Params.admin.cms "decapcms") (eq site.Params.admin.cms "sveltiacms")) "location" "coordinates" -}}
+{{- $pin := partial "admin/func/GetPinField.html" -}}
 {{- $fields := slice
   "street"
   "zipcode"

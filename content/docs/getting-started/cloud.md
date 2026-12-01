@@ -2,7 +2,7 @@
 title: Cloud
 description: Media management and optimization
 weight: 6
-icon: cloud
+icon: cloud-upload
 ---
 
 ## Services available

@@ -12,9 +12,9 @@ require (
 	github.com/hugolify/hugolify-theme-icons-lucide v1.0.0 // indirect
 	github.com/hugolify/hugolify-theme-icons-simple-icons v1.0.0 // indirect
 	github.com/hugolify/hugolify-theme/v2 v2.83.0 // indirect
-	github.com/lucide-icons/lucide v0.265.1-0.20261202131853-112d063fbdd4 // indirect
+	github.com/lucide-icons/lucide v0.265.1-0.20261202155751-9ea275fb1fdd // indirect
 	github.com/midzer/tobii v3.2.1+incompatible // indirect
 	github.com/orestbida/cookieconsent v3.3.0+incompatible // indirect
-	github.com/sebousan/hugolify-theme-uncinqify/v2 v2.3.2 // indirect
+	github.com/sebousan/hugolify-theme-uncinqify/v2 v2.3.3 // indirect
 	github.com/simple-icons/simple-icons v0.0.0-20260607021030-c3777a7e48a5 // indirect
 )

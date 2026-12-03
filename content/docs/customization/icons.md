@@ -9,13 +9,11 @@ aliases:
 {{< alert-block title="hugolify-theme-icons" state="info" >}}
 Icons are a module of their own, **hugolify-theme-icons**. It renders {{< blank_link link="https://lucide.dev/icons/" text="Lucide" >}} for UI and content icons, {{< blank_link link="https://simpleicons.org/" text="Simple Icons" >}} for brands, and any other set a site adds, such as Tabler or Hugeicons.
 
-The module is opt-in: a project that does not import it renders no icons. It ships no framework CSS and completes **hugolify-theme-design-system**, which bundles no icon of its own.
+The module is opt-in: a project that does not import it renders no icons. It ships no framework CSS and completes both styling modules, **hugolify-theme-design-system** and **hugolify-theme-bootstrap**, which bundle no icon of their own.
 {{< /alert-block >}}
 
-{{< alert-block title="Not compatible with hugolify-theme-bootstrap" state="warning" >}}
-For now the module targets **hugolify-theme-design-system** only.
-
-**hugolify-theme-bootstrap** comes with its own icons, the {{< blank_link link="https://icons.getbootstrap.com/" text="Bootstrap Icons" >}} webfont, and both define a `.icon` class: importing the two together makes them collide.
+{{< alert-block title="hugolify-theme-bootstrap 1.36 and earlier" state="warning" >}}
+Up to 1.36, **hugolify-theme-bootstrap** served the {{< blank_link link="https://icons.getbootstrap.com/" text="Bootstrap Icons" >}} webfont, which collides with this module. Since 1.37.0 it leaves the icons to this module, see [Bootstrap icons](/docs/customization/design/bootstrap/icons/).
 {{< /alert-block >}}
 
 {{< blank_link link="https://github.com/Hugolify/hugolify-theme-icons" text="hugolify-theme-icons on GitHub" >}}
@@ -88,7 +86,7 @@ Over 2000 solid icons, drawn on a 16x16 grid, most of them with a filled variant
 {{ partial "icon" "bootstrap:geo-alt" }}
 ```
 
-Set as the [default set](#default-set), it keeps content written with Bootstrap names working, such as a Hugolify v1 site's, with no content migration. This set module is for sites styled by hugolify-theme-design-system: a site on hugolify-theme-bootstrap already has Bootstrap Icons as a webfont.
+Set as the [default set](#default-set), it keeps content written with Bootstrap names working, such as a Hugolify v1 site's, with no content migration. On hugolify-theme-bootstrap, it takes over from the Bootstrap Icons webfont the module served up to 1.36, with the same drawings: see [Bootstrap icons](/docs/customization/design/bootstrap/icons/#keep-bootstrap-icons-names).
 
 {{< blank_link link="https://github.com/Hugolify/hugolify-theme-icons-bootstrap" text="hugolify-theme-icons-bootstrap on GitHub" >}}
 
@@ -121,6 +119,8 @@ imports:
   - path: github.com/hugolify/hugolify-theme-design-system # styling module
   - path: github.com/hugolify/hugolify-theme-icons # icons: Lucide and Simple Icons
 ```
+
+The same goes with hugolify-theme-bootstrap as the styling module, imported before the core: see [Bootstrap setup](/docs/customization/design/bootstrap/setup/#install).
 
 To add another set, import its module next to the engine:
 
@@ -264,7 +264,7 @@ There is no project-side build step and no Node script. The subset ships nativel
 2. After the full render, `templates.Defer` resolves the union of those names.
 3. One stylesheet is emitted (minified and fingerprinted in production) with the base `.icon` rule plus one `--icon-glyph` per icon actually used.
 
-Nothing to run, and nothing to commit: there is no `yarn build:icons` step as with the Bootstrap Icons font, and no generated font file in the project.
+Nothing to run, and nothing to commit: there is no `yarn build:icons` step, as hugolify-theme-bootstrap needed for its font up to 1.36, and no generated font file in the project.
 
 An unknown name logs a build warning and renders nothing: the default glyph is an empty SVG, so a missing icon is invisible rather than a solid square. The warning tells a set that isn't installed from a name the set doesn't have.
 

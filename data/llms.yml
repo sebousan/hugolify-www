@@ -3,7 +3,7 @@ body: |
 
   > Hugolify is an open-source Jamstack solution for building fast, accessible and low-carbon websites. It builds on the Hugo framework as a set of composable modules, and ships native configuration for 7 headless CMS (CloudCannon, Decap, Netlify, Pages, Static, Sveltia and Tina).
 
-  Since v2, hugolify-theme is an agnostic core (templates, layouts, functions and vendored JS), and the styling lives in a separate module: hugolify-theme-design-system by default (framework-free, CSS custom properties and design tokens, icons from hugolify-theme-icons), hugolify-theme-bootstrap (Bootstrap 5, the rendering of v1) or a module of your own. In v1, Bootstrap CSS and JS were bundled inside hugolify-theme.
+  Since v2, hugolify-theme is an agnostic core (templates, layouts, functions and vendored JS), and the styling lives in a separate module: hugolify-theme-design-system by default (framework-free, CSS custom properties and design tokens, icons from hugolify-theme-icons), hugolify-theme-bootstrap (Bootstrap 5, the rendering of v1, icons from hugolify-theme-icons too) or a module of your own. In v1, Bootstrap CSS and JS were bundled inside hugolify-theme.
 
   This site documents v2. The v1 documentation is archived at https://v1.hugolify.io/
 
@@ -21,7 +21,7 @@ body: |
   - [Customization](https://www.hugolify.io/docs/customization/): CSS, HTML, images, icons, menu, SEO, structured data, favicons and themes
   - [Styling modules](https://www.hugolify.io/docs/customization/design/): The styling layer: the design system, Bootstrap or your own module
   - [Design System module](https://www.hugolify.io/docs/customization/design/design-system/): hugolify-theme-design-system, the default: framework-free styling built on the design tokens and vanilla CSS of Socle
-  - [Bootstrap module](https://www.hugolify.io/docs/customization/design/bootstrap/): hugolify-theme-bootstrap: Bootstrap 5 CSS, SASS variables, Bootstrap Icons and JS components, the rendering of v1
+  - [Bootstrap module](https://www.hugolify.io/docs/customization/design/bootstrap/): hugolify-theme-bootstrap: Bootstrap 5 CSS, SASS variables and JS components, the rendering of v1; icons from hugolify-theme-icons, its Bootstrap set keeps v1 icon names
   - [Your own module](https://www.hugolify.io/docs/customization/design/your-own/): Build a styling module on another CSS framework: Bulma, Foundation, UIkit, Pico CSS
   - [Icons](https://www.hugolify.io/docs/customization/icons/): Lucide, Simple Icons and other icon sets (Tabler, Bootstrap Icons, Hugeicons) with the hugolify-theme-icons module
   - [UI](https://www.hugolify.io/docs/customization/ui/): Layout classes shared by blocks and hero: theme, grid, align, layout, offset, scrollsnap
@@ -62,7 +62,7 @@ body: |
   - [hugolify-template](https://github.com/hugolify/hugolify-template): Starter repository for a new Hugolify project, with the design system
   - [hugolify-theme](https://github.com/hugolify/hugolify-theme): Agnostic core theme. The v2 module path is github.com/hugolify/hugolify-theme/v2
   - [hugolify-theme-design-system](https://github.com/hugolify/hugolify-theme-design-system): Default styling module, framework-free
-  - [hugolify-theme-icons](https://github.com/hugolify/hugolify-theme-icons): Icon engine with Lucide and Simple Icons, more sets as modules (Tabler, Bootstrap Icons, Hugeicons), to pair with the design system (not with Bootstrap, which brings its own icons)
+  - [hugolify-theme-icons](https://github.com/hugolify/hugolify-theme-icons): Icon engine with Lucide and Simple Icons, more sets as modules (Tabler, Bootstrap Icons, Hugeicons), for both styling modules (hugolify-theme-bootstrap since 1.37.0, before which it served its own icon font)
   - [hugolify-theme-bootstrap](https://github.com/hugolify/hugolify-theme-bootstrap): Bootstrap 5 styling module
   - [hugolify-admin](https://github.com/hugolify/hugolify-admin): Headless CMS configuration builder
 

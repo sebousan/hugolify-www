@@ -26,7 +26,7 @@ $font-family-base: 'Your Font', sans-serif
 ```
 
 **Additional Hugolify variables**
-{{< blank_link link="https://github.com/Hugolify/hugolify-theme/blob/v1.27.9/assets/sass/abstracts/_variables.default.sass" text="Hugolify variables reference" >}}
+{{< blank_link link="https://github.com/Hugolify/hugolify-theme-bootstrap/blob/main/assets/sass/abstracts/_variables.default.sass" text="Hugolify variables reference" >}}
 
 ```sass
 // Theme variables
@@ -99,6 +99,12 @@ $minititle-padding-x: 0 !default
 $minititle-padding-y: 0 !default
 $minititle-text-transform: uppercase !default
 
+$rating-color-active: $accent !default
+$rating-color-empty: $text-muted !default
+$rating-gap: 0 !default
+$rating-justify-content: flex-start !default
+$rating-size: 1.25rem !default
+
 $scroll-snap-sm: 75% !default
 $scroll-snap-md: 45% !default
 $scroll-snap-lg: 43.75% !default
@@ -115,17 +121,19 @@ All Bootstrap mixins are available in your SASS once **hugolify-theme-bootstrap*
 See {{< blank_link link="https://github.com/twbs/bootstrap/blob/v5.3.8/scss/_mixins.scss" text="Bootstrap mixins reference" >}}
 
 **Additional Hugolify mixins**
-{{< blank_link link="https://github.com/Hugolify/hugolify-theme/blob/v1.27.9/assets/sass/abstracts/_mixins.default.sass" text="Hugolify mixins reference" >}}
+{{< blank_link link="https://github.com/Hugolify/hugolify-theme-bootstrap/blob/main/assets/sass/abstracts/_mixins.default.sass" text="Hugolify mixins reference" >}}
 
 ```sass
 @mixin avatar
-@mixin icon($icon: "")
+@mixin icon($icon)
 @mixin more
 @mixin scroll-snap
 @mixin minititle
 @mixin link-arrow
 @mixin navbar-expand($navbar-expand)
 ```
+
+`icon` paints a glyph of `$icons-map` on a pseudo-element, see [Icons](/docs/customization/design/bootstrap/icons/#the-modules-glyphs).
 
 ## Semantic classes
 

@@ -82,6 +82,8 @@ $color-screenshot-2: #EEAB00 !default
 $color-screenshot-3: #0EB000 !default
 
 $gauge-color: #EEEEEE !default
+$gauge-duration: 1.5s !default // a full circle
+$gauge-duration-min: .3s !default
 $gauge-size: 200px !default
 $gauge-stroke-color: #999999 !default
 $gauge-stroke-size: 2.4 !default

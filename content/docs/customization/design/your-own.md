@@ -92,7 +92,7 @@ imports:
 hugo mod get && hugo mod npm pack && yarn install
 ```
 
-{{< alert text="hugolify-theme-icons defines a `.icon` class. If your framework ships an icon font with the same class, as Bootstrap does, keep only one of the two. See [Icons](/docs/customization/icons/)." state="info" >}}
+{{< alert text="hugolify-theme-icons defines a `.icon` class. If your framework or an icon font of yours styles the same class, keep only one of the two. See [Icons](/docs/customization/icons/)." state="info" >}}
 
 ## Share it
 

@@ -47,7 +47,7 @@ Keep your content modules (`hugolify-theme-posts`, `hugolify-theme-projects`…)
 
 ## 2. Choose a styling module
 
-**hugolify-theme-bootstrap** is the drop-in replacement for what v1 bundled: Bootstrap 5, Bootstrap Icons, SASS variables and the Bootstrap JS components. No template or content change is required, which makes it the shortest way to migrate.
+**hugolify-theme-bootstrap** is the drop-in replacement for what v1 bundled: Bootstrap 5, SASS variables and the Bootstrap JS components. Bootstrap Icons come from **hugolify-theme-icons** and its Bootstrap set, which keeps the icon names of your content. No template or content change is required, which makes it the shortest way to migrate, see [Migration from v1](/docs/customization/design/bootstrap/setup/#migration-from-v1).
 
 **hugolify-theme-design-system** is the default styling module of v2, framework-free, built on CSS custom properties, with its icons from **hugolify-theme-icons**. Switching from Bootstrap is a change in `module.yaml`, see [Switching from hugolify-theme-bootstrap](/docs/customization/design/design-system/setup/#switching-from-hugolify-theme-bootstrap).
 

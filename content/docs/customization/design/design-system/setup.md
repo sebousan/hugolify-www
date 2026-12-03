@@ -67,11 +67,13 @@ Replace the styling module in `module.yaml`, everything else stays:
 
 ```yml
 imports:
-  - path: github.com/hugolify/hugolify-theme/v2
   - path: github.com/hugolify/hugolify-theme-bootstrap # remove this
+  - path: github.com/hugolify/hugolify-theme/v2
   - path: github.com/hugolify/hugolify-theme-design-system # add this
-  - path: github.com/hugolify/hugolify-theme-icons # add this
+  - path: github.com/hugolify/hugolify-theme-icons # already there since hugolify-theme-bootstrap 1.37.0
   - path: github.com/hugolify/hugolify-admin/v2
 ```
+
+The icon modules and the `icons.set` param stay as they are: content written with Bootstrap Icons names keeps them through hugolify-theme-icons-bootstrap, see [Bootstrap Icons](/docs/customization/icons/#bootstrap-icons).
 
 `_partials/head/css.html` detects the active module by its entry file: `sass/main.sass` for Bootstrap, `css/main.css` for the design system. Project-side SASS (`assets/sass/`) is ignored once the design system is active: its overrides move to CSS custom properties, see [CSS](/docs/customization/design/design-system/css/).

@@ -32,7 +32,7 @@ A plain name gives the same markup either way. What differs is who styles the cl
 
 With **hugolify-theme-icons** the shortcode goes through `_partials/icon.html`, which registers the name and serves the glyph from the stylesheet the module builds: [Lucide](/docs/customization/icons/#lucide) for content icons, [Simple Icons](/docs/customization/icons/#simple-icons) for the `brand:` prefix, and a [filled rendering](/docs/customization/icons/#solid-icons) of a Lucide icon for the `solid:` prefix. Only the icons a page actually uses are built.
 
-Without that partial the shortcode emits the class on its own, and the theme's icon font takes over, the Bootstrap Icons webfont in **hugolify-theme-bootstrap**. The `brand:` and `solid:` prefixes are specific to hugolify-theme-icons and have no meaning there: Bootstrap Icons names its filled icons with `-fill`, such as `star-fill`.
+Without that partial the shortcode emits the class on its own, and nothing draws it: neither styling module ships an icon font, **hugolify-theme-bootstrap** included since 1.37.0. A [styling module of your own](/docs/customization/design/your-own/) may style the `icon-<name>` classes itself, the `brand:` and `solid:` prefixes then have no meaning.
 
 ## Datas
 

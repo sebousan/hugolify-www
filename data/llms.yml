@@ -23,7 +23,7 @@ body: |
   - [Design System module](https://www.hugolify.io/docs/customization/design/design-system/): hugolify-theme-design-system, the default: framework-free styling built on the design tokens and vanilla CSS of Socle
   - [Bootstrap module](https://www.hugolify.io/docs/customization/design/bootstrap/): hugolify-theme-bootstrap: Bootstrap 5 CSS, SASS variables, Bootstrap Icons and JS components, the rendering of v1
   - [Your own module](https://www.hugolify.io/docs/customization/design/your-own/): Build a styling module on another CSS framework: Bulma, Foundation, UIkit, Pico CSS
-  - [Icons](https://www.hugolify.io/docs/customization/icons/): Lucide and Simple Icons with the hugolify-theme-icons module
+  - [Icons](https://www.hugolify.io/docs/customization/icons/): Lucide, Simple Icons and other icon sets (Tabler, Bootstrap Icons, Hugeicons) with the hugolify-theme-icons module
   - [UI](https://www.hugolify.io/docs/customization/ui/): Layout classes shared by blocks and hero: theme, grid, align, layout, offset, scrollsnap
 
   ## Content and components
@@ -62,7 +62,7 @@ body: |
   - [hugolify-template](https://github.com/hugolify/hugolify-template): Starter repository for a new Hugolify project, with the design system
   - [hugolify-theme](https://github.com/hugolify/hugolify-theme): Agnostic core theme. The v2 module path is github.com/hugolify/hugolify-theme/v2
   - [hugolify-theme-design-system](https://github.com/hugolify/hugolify-theme-design-system): Default styling module, framework-free
-  - [hugolify-theme-icons](https://github.com/hugolify/hugolify-theme-icons): Lucide and Simple Icons, to pair with the design system (not with Bootstrap, which brings its own icons)
+  - [hugolify-theme-icons](https://github.com/hugolify/hugolify-theme-icons): Icon engine with Lucide and Simple Icons, more sets as modules (Tabler, Bootstrap Icons, Hugeicons), to pair with the design system (not with Bootstrap, which brings its own icons)
   - [hugolify-theme-bootstrap](https://github.com/hugolify/hugolify-theme-bootstrap): Bootstrap 5 styling module
   - [hugolify-admin](https://github.com/hugolify/hugolify-admin): Headless CMS configuration builder
 

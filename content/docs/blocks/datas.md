@@ -35,6 +35,8 @@ blocks:
 
 `limit` is only read when `show_gauge` is on: it is the value the gauge fills up to.
 
+A gauge draws its arc when it enters the viewport, unless the visitor asks for reduced motion. Every gauge draws at the same speed: a full circle takes `--gauge-duration` (1.5s, `$gauge-duration` with Bootstrap), a gauge at 45% takes 45% of it, and `--gauge-duration-min` (0.3s) keeps a short arc visible.
+
 See [Common keys](/docs/blocks/overview/#common-keys) for `heading`, `footing`, `scrollsnap` and the full `ui` reference.
 
 {{< button url="https://demo.hugolify.io/blocks/datas/" text="Demo visual renderer" blank="true" >}}

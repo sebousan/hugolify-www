@@ -42,6 +42,20 @@ Some taxonomies link two sections: their terms are the entries of another sectio
 
 The other relations work the same way: [publications persons](/docs/taxonomies/publications-persons/), [events persons](/docs/taxonomies/events-persons/), [services persons](/docs/taxonomies/services-persons/), [realestates persons](/docs/taxonomies/realestates-persons/)… Both sections must be installed.
 
+## On a home page without blocks
+
+A home page with no blocks lists the latest entries of each installed section, one row per section. A section shows three entries, unless its module picks another number (two places, four publications). Set `latest.limit` on the section to change it:
+
+{{< alert text="`/config/_default/params.yaml`" state="light" >}}
+
+```yml
+posts:
+  latest:
+    limit: 4
+```
+
+This number wins over the module's. It needs hugolify-theme v2.85.0 or later.
+
 ## Setup
 
 Content modules come first, the core theme last:

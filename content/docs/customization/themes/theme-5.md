@@ -28,7 +28,13 @@ imports:
   - path: github.com/hugolify/hugolify-theme-design-system # CSS + JS
 ```
 
-Theme 5 opens every page on a dark hero through the core's [hero site defaults](/docs/customization/ui/#site-defaults). It needs **hugolify-theme v2.81.0** or later, and **hugolify-theme-persons v2.15.0** and **hugolify-theme-places v2.8.0** or later when the site imports them: older versions keep the hero's default colours on those pages.
+Theme 5 opens every page on a dark hero through the core's [hero site defaults](/docs/customization/ui/#site-defaults), and a home page without blocks shows [four entries per section](/docs/sections/overview/#on-a-home-page-without-blocks). It needs:
+
+- **hugolify-theme v2.85.0** or later;
+- **hugolify-theme-design-system 1.52.0** or **hugolify-theme-bootstrap v1.39.0** or later: under the hero, the title of a filtered list is an h2, which these versions draw like the h1;
+- with the design system, **@uncinq/css-components 1.32.0** and **@uncinq/component-tokens 1.16.0** or later in the site's `node_modules`: the buttons read their letter-spacing from there;
+- **hugolify-theme-posts v2.9.2** or later when the site imports it: the title of a post is in its hero, and older versions repeat it under the hero as a second h1;
+- **hugolify-theme-persons v2.15.0** and **hugolify-theme-places v2.8.0** or later when the site imports them: older versions keep the hero's default colours on those pages.
 
 The site's own params win over the theme's, so a project picks another look in its params file:
 

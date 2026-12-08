@@ -8,9 +8,13 @@ status:
   text: Design system
   state: primary
 ---
-{{< badge text="Prerelease" state="warning" >}}
-
 Black and white, Montserrat throughout, a large centred logo over an uppercase menu, outline buttons, cards that are an image with its name under it, and square project thumbnails. Made for architecture and interior design studios.
+
+## Demo
+
+{{< button url="https://v2-demo-theme-6--hugolify-demo.netlify.app/" text="Explore v2 demo" blank="true" >}}
+
+{{< figure src="https://res.cloudinary.com/uncinq/image/upload/v1796725696/screenshot-hugolify-theme-6_zuje5t.png" alt="Screenshot of Theme 6" screenshot="true" legend="Preview homepage" >}}
 
 ## Setup v2
 
@@ -28,13 +32,6 @@ Theme 6 styles the [design system](/docs/customization/design/design-system/) on
 
 - **hugolify-theme v2.65.0** or later: the theme centres the image blocks and the lists of entries through the blocks' `ui` site defaults;
 - **@uncinq/css-components 1.32.0** and **@uncinq/component-tokens 1.16.0** or later in the site's `node_modules`: the buttons read their letter-spacing from there. Run `npm update` in a site that installed older ones.
-
-v2 is published as prerelease tags only. With no stable v2 release, Go resolves the latest prerelease, so a plain `hugo mod get` picks it up. Pin a tag to stay on a given one:
-
-```bash
-hugo mod get github.com/hugolify/hugolify-theme-6/v2@v2.0.0-0
-hugo mod tidy
-```
 
 ## What the theme sets
 

@@ -12,6 +12,7 @@ icon: fullscreen
 | [Design System](https://demo.hugolify.io/) | `hugolify-theme-design-system` | | [`v2-demo`](https://github.com/hugolify/hugolify-template/tree/v2-demo) |
 | [Bootstrap](https://v2-demo-theme-bootstrap--hugolify-demo.netlify.app/) | `hugolify-theme-bootstrap` | | [`v2-demo-theme-bootstrap`](https://github.com/hugolify/hugolify-template/tree/v2-demo-theme-bootstrap) |
 | [Theme 5](https://v2-demo-theme-5--hugolify-demo.netlify.app/) | `hugolify-theme-design-system` | `hugolify-theme-5` | [`v2-demo-theme-5`](https://github.com/hugolify/hugolify-template/tree/v2-demo-theme-5) |
+| [Theme 6](https://v2-demo-theme-6--hugolify-demo.netlify.app/) | `hugolify-theme-design-system` | `hugolify-theme-6` | [`v2-demo-theme-6`](https://github.com/hugolify/hugolify-template/tree/v2-demo-theme-6) |
 
 ## v1
 

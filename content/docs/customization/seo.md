@@ -104,6 +104,6 @@ sections:
   - tutorials
 ```
 
-Each page gives its title, its URL, its description and its Markdown source, the shortcodes left as written. Pages follow the sidebar: a section before its children, in the order of `weight`. A page without Markdown of its own, such as a section whose prose lives in an overview page, gives only its children, and so does a page the sitemap leaves out (`noIndex`, `sitemap.disable`). A page built from blocks only has no Markdown and gives nothing. On a multilingual site, the pages are those of the default language.
+Each page gives its title, its URL, its description, its Markdown source, the shortcodes left as written, then the text of its blocks as plain text (see [GetBlocksText](/docs/codes/functions/getblockstext/), **hugolify-theme v2.88.0** or later: earlier versions leave a page built from blocks out). Pages follow the sidebar: a section before its children, in the order of `weight`. A page with neither Markdown nor block text of its own, such as a section whose prose lives in an overview page, gives only its children, and so does a page the sitemap leaves out (`noIndex`, `sitemap.disable`). On a multilingual site, the pages are those of the default language.
 
 In the CMS, `sections` is picked among the top-level sections of the site.

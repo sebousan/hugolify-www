@@ -25,6 +25,8 @@ Modules add their own: products, events, real estate, services…
 
 The organization is described in full once per language, on the home page, where Google looks for it. Every other page only references it by its `@id`, name, URL and logo: what a job posting or an article needs to name its employer or publisher.
 
+The page itself is named as its title tag shows it, `seo.title` over `title`, without the name of the site. Its primary image is the featured image, the share image (`seo.image`) standing in for a page without one, and the node the page is about (an article, a product, an event…) shares that image under the same `@id`. Both need **hugolify-theme v2.88.0** or later: earlier versions name the page after its `title` only, and give the share image to the page alone.
+
 ## The organization
 
 {{< alert text="`/data/organization.yml`" state="light" >}}
@@ -128,6 +130,12 @@ cascade:
     target:
       path: /knowledge/**
 ```
+
+Its headline is the name of the page, as its title tag shows it: `seo.title` over `title`.
+
+Its images are all those that show the article, for Google to pick the best: the featured image and the share image (`seo.image`), the featured one first, then those of the `figure`, `images` and `gallery` blocks. The images of other blocks, a logo, an icon, the photo of a quote author, are left out. The headline and the images need **hugolify-theme v2.88.0** or later.
+
+Its word count adds the text of the blocks to the Markdown body: a case study, written entirely in blocks, has no body at all. See [GetBlocksText](/docs/codes/functions/getblockstext/). It needs **hugolify-theme v2.87.0** or later.
 
 ## Names of languages and countries
 

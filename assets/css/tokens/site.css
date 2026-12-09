@@ -53,5 +53,8 @@
     --logo-text-transform: none;
 
     --block-card-color-background: white;
+
+    --push-content-max-inline-size-tablet: 80%;
+    --push-content-max-inline-size-laptop: 60%;
   }
 }

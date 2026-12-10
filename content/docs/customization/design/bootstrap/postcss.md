@@ -32,7 +32,7 @@ It runs two plugins: `autoprefixer`, driven by the browser list of the module, a
 
 ## Browsers
 
-The module ships its browser list in `assets/_jsconfig/browserslist`, taken from Bootstrap 5.3:
+Since **hugolify-theme-bootstrap v1.40.0**, the module ships its browser list in `assets/_jsconfig/browserslist`, taken from Bootstrap 5.3:
 
 | Browser | Minimum |
 | --- | --- |

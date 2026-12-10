@@ -34,7 +34,17 @@ params:
 
 ## Browsers
 
-The browser list comes with the module too, in `assets/_jsconfig/browserslist`. Its floors are what the CSS needs without a fallback: native nesting and relative colors (`oklch(from …)`), so Chrome and Edge 131, Firefox 133, Safari and iOS 18.
+The browser list comes with the module too, in `assets/_jsconfig/browserslist`. Its floors are what the CSS needs without a fallback: relative colors (`oklch(from …)`) set the minimum versions below. Native nesting is covered by them too.
+
+| Browser | Minimum | Why |
+| --- | --- | --- |
+| Chrome | 131 | Relative colors |
+| Edge | 131 | Relative colors |
+| Firefox | 133 | Relative colors |
+| Safari | 18 | Relative colors |
+| iOS | 18 | Relative colors |
+
+Anchor positioning, invoker commands and `text-wrap: pretty` are progressive enhancements: they are not in the floors, and the CSS works without them.
 
 A `.browserslistrc` in your project is **ignored**: you can delete it. To change the list, add `assets/_jsconfig/browserslist` to your project: the first file found wins, like any asset.
 

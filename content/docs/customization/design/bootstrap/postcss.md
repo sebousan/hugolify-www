@@ -30,6 +30,21 @@ params:
 
 It runs two plugins: `autoprefixer`, driven by the `.browserslistrc` of your project (the browserslist defaults without one), and `@fullhuman/postcss-purgecss`.
 
+## Browsers
+
+The module ships no browser list of its own: `autoprefixer` reads the `.browserslistrc` of your project. Projects started from {{< blank_link link="https://github.com/Hugolify/hugolify-template/" text="hugolify-template" >}} get the list below, taken from Bootstrap v6:
+
+| Browser | Minimum |
+| --- | --- |
+| Chrome | 120 |
+| Edge | Last two major versions (154 on 2026-12-10) |
+| Firefox | 121 |
+| Safari | 15.6 |
+| iOS | 15.6 |
+| Samsung | 23 |
+
+Edge has no minimum of its own in the file: it is covered by the last two major versions rule, which moves with each release. The same rule applies to every browser the list does not name, and the file also excludes dead browsers and keeps any browser with more than 0.5% of usage. Without a `.browserslistrc`, the browserslist defaults apply instead.
+
 ## Enable the build stats
 
 PurgeCSS does not read the rendered HTML. It reads `hugo_stats.json`, the list of tags, classes and ids Hugo actually emitted. That file has to be enabled:

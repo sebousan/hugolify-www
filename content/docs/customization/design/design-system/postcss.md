@@ -68,17 +68,17 @@ Firefox only reads style queries from 151. Since **hugolify-theme-design-system 
 
 These are not in the floors: each one is guarded or harmless where it is missing, and the CSS works without it.
 
-| Feature | What you get | Chrome, Edge | Firefox | Safari, iOS | Without it |
-| --- | --- | --- | --- | --- | --- |
-| Anchor positioning | The dropdown menu turns to stay on screen, the range value follows its thumb | 125 | 147 | 26 | The menu stays absolute and the script moves it, the value stays under the start of the track |
-| `field-sizing` | A textarea that grows with its content | 123 | 152 | 26.2 | The textarea keeps its minimum height and scrolls |
-| `text-wrap: pretty` | Better line breaks in paragraphs | 117 | No | 26 | Regular line breaks |
-| `text-wrap: balance` | Balanced headings | 114 | 121 | 17.5 | Regular line breaks |
-| `interpolate-size` | Animating to `height: auto` | 129 | No | No | No animation to an automatic size |
-| `@starting-style` | The opening transition of modals and drawers | 117 | 129 | 17.5 | The panel opens without a transition |
-| Invoker commands (`commandfor`) | A button that opens a dialog without JavaScript | 135 | 144 | 26.2 | `dialog.js` opens it |
+| Feature | What you get | Without it |
+| --- | --- | --- |
+| Anchor positioning | The dropdown menu turns to stay on screen, the range value follows its thumb | The menu stays absolute and the script moves it, the value stays under the start of the track |
+| `field-sizing` | A textarea that grows with its content | The textarea keeps its minimum height and scrolls |
+| `text-wrap: pretty` | Better line breaks in paragraphs | Regular line breaks |
+| `text-wrap: balance` | Balanced headings | Regular line breaks |
+| `interpolate-size` | Animating to `height: auto` | No animation to an automatic size |
+| `@starting-style` | The opening transition of modals and drawers | The panel opens without a transition |
+| Invoker commands (`commandfor`) | A button that opens a dialog without JavaScript | `dialog.js` opens it |
 
-The versions are the first ones with some support. Anchor positioning is guarded by `@supports`, and the dropdown asks for more of the specification than the range value, so it can come later than the version listed.
+Anchor positioning is guarded by `@supports`, so a browser gets it as soon as it has what the rule needs.
 
 ## Install the packages
 

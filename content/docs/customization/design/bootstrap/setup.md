@@ -36,6 +36,12 @@ Start from `hugolify-template` and swap its styling module for this one in `conf
 - Semantic badge classes (`badge-primary`, `badge-success`…)
 - 5 color themes
 
+## Requirements
+
+- {{< blank_link link="https://gohugo.io/installation/" text="Hugo" >}} >= 0.158.0
+- {{< blank_link link="https://sass-lang.com/dart-sass/" text="Dart Sass" >}} from Hugo 0.170, on your machine and on your host, with hugolify-theme-bootstrap >= 1.41.1, see [Prerequisites](/docs/getting-started/prerequisites/#dart-sass). Before 0.170, the extended edition of Hugo compiles the SASS
+- {{< blank_link link="https://nodejs.org/" text="Node.js" >}} >= 24.5 (or >= 22.20 on Node 22), see [Prerequisites](/docs/getting-started/prerequisites/#nodejs)
+
 ## Install
 
 ```yml

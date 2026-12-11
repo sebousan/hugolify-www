@@ -17,7 +17,7 @@ aliases:
 
 ## Use a specific Hugo version
 
-higher of `0.158.0` and `extended`
+`0.158.0` or later, `extended` before `0.170`. From `0.170`, a site styled with hugolify-theme-bootstrap also needs Dart Sass in its build command, see [Prerequisites](/docs/getting-started/prerequisites/#dart-sass).
 
 {{< alert text="`Pages project > Settings > Variables and Secrets`" state="light" >}}
 

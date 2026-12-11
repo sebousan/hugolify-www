@@ -34,21 +34,51 @@ params:
 
 ## Browsers
 
-The browser list comes with the module too, in `assets/_jsconfig/browserslist`. Its floors are what the CSS needs without a fallback: relative colors (`oklch(from …)`) set the minimum versions below. Native nesting is covered by them too.
+The browser list comes with the module too, in `assets/_jsconfig/browserslist`. Its floors are what the CSS needs without a fallback: relative colors (`oklch(from …)`) set the minimum versions below. Native nesting and container style queries are covered by them too.
 
-| Browser | Minimum | Released | Why |
-| --- | --- | --- | --- |
-| Chrome | 131 | 2024 | Relative colors |
-| Edge | 131 | 2024 | Relative colors |
-| Firefox | 133 | 2024 | Relative colors |
-| Safari | 18 | 2024 | Relative colors |
-| iOS | 18 | 2024 | Relative colors |
-
-Anchor positioning, invoker commands and `text-wrap: pretty` are progressive enhancements: they are not in the floors, and the CSS works without them.
+The list only drives `autoprefixer`: JavaScript is not transpiled from it. It states the browsers the module is built for, and what each floor rests on is listed under [What sets the floors](#what-sets-the-floors).
 
 A `.browserslistrc` in your project is **ignored**: you can delete it. To change the list, add `assets/_jsconfig/browserslist` to your project: the first file found wins, like any asset.
 
 {{< button url="https://github.com/Hugolify/hugolify-theme-design-system/blob/main/assets/_jsconfig/browserslist" text="browserslist in the module" blank="true" >}}
+
+| Browser | Minimum | Released |
+| --- | --- | --- |
+| Chrome | 131 | 2024 |
+| Edge | 131 | 2024 |
+| Firefox | 133 | 2024 |
+| Safari | 18 | 2024 |
+| iOS | 18 | 2024 |
+
+### What sets the floors
+
+These features have no fallback in the CSS, or only a partial one. A browser below the minimum of a row loses what that row is used for.
+
+| Feature | Used for | Chrome, Edge | Firefox | Safari, iOS |
+| --- | --- | --- | --- | --- |
+| Native nesting | Every component: the CSS is written nested, and the build does not flatten it | 120 | 117 | 17.2 |
+| Relative colors (`oklch(from …)`) | Muted text, borders and card backgrounds in the blocks, the hero, the push, the panel and the testimonials | 131 | 133 | 18 |
+| Container style queries | Pushes standing side by side in a block: padding, ratio and carousel dots | 111 | 151, a selector fallback before | 18 |
+
+Relative colors are listed at their full support. Before these versions, caniuse counts them as partial because a browser may refuse `currentcolor` or a system color as the origin, and the module takes its origins from custom properties.
+
+Firefox only reads style queries from 151. Since **hugolify-theme-design-system v1.52.4**, the pushes block gets the same result from the markup: an `.items-N` other than `.items-1` on a grid, a `--perPage` other than 1 on a carousel.
+
+### Progressive enhancements
+
+These are not in the floors: each one is guarded or harmless where it is missing, and the CSS works without it.
+
+| Feature | What you get | Chrome, Edge | Firefox | Safari, iOS | Without it |
+| --- | --- | --- | --- | --- | --- |
+| Anchor positioning | The dropdown menu turns to stay on screen, the range value follows its thumb | 125 | 147 | 26 | The menu stays absolute and the script moves it, the value stays under the start of the track |
+| `field-sizing` | A textarea that grows with its content | 123 | 152 | 26.2 | The textarea keeps its minimum height and scrolls |
+| `text-wrap: pretty` | Better line breaks in paragraphs | 117 | No | 26 | Regular line breaks |
+| `text-wrap: balance` | Balanced headings | 114 | 121 | 17.5 | Regular line breaks |
+| `interpolate-size` | Animating to `height: auto` | 129 | No | No | No animation to an automatic size |
+| `@starting-style` | The opening transition of modals and drawers | 117 | 129 | 17.5 | The panel opens without a transition |
+| Invoker commands (`commandfor`) | A button that opens a dialog without JavaScript | 135 | 144 | 26.2 | `dialog.js` opens it |
+
+The versions are the first ones with some support. Anchor positioning is guarded by `@supports`, and the dropdown asks for more of the specification than the range value, so it can come later than the version listed.
 
 ## Install the packages
 

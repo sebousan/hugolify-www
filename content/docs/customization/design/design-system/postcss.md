@@ -36,13 +36,13 @@ params:
 
 The browser list comes with the module too, in `assets/_jsconfig/browserslist`. Its floors are what the CSS needs without a fallback: relative colors (`oklch(from …)`) set the minimum versions below. Native nesting is covered by them too.
 
-| Browser | Minimum | Why |
-| --- | --- | --- |
-| Chrome | 131 | Relative colors |
-| Edge | 131 | Relative colors |
-| Firefox | 133 | Relative colors |
-| Safari | 18 | Relative colors |
-| iOS | 18 | Relative colors |
+| Browser | Minimum | Released | Why |
+| --- | --- | --- | --- |
+| Chrome | 131 | 2024 | Relative colors |
+| Edge | 131 | 2024 | Relative colors |
+| Firefox | 133 | 2024 | Relative colors |
+| Safari | 18 | 2024 | Relative colors |
+| iOS | 18 | 2024 | Relative colors |
 
 Anchor positioning, invoker commands and `text-wrap: pretty` are progressive enhancements: they are not in the floors, and the CSS works without them.
 

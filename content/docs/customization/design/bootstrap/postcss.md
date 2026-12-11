@@ -34,14 +34,14 @@ It runs two plugins: `autoprefixer`, driven by the browser list of the module, a
 
 Since **hugolify-theme-bootstrap v1.40.0**, the module ships its browser list in `assets/_jsconfig/browserslist`, taken from Bootstrap 5.3:
 
-| Browser | Minimum |
-| --- | --- |
-| Chrome | 60 |
-| Edge | Last two major versions |
-| Firefox | 60 |
-| Firefox ESR | Included |
-| Safari | 12 |
-| iOS | 12 |
+| Browser | Minimum | Released |
+| --- | --- | --- |
+| Chrome | 60 | 2017 |
+| Edge | Last two major versions | - |
+| Firefox | 60 | 2018 |
+| Firefox ESR | Included | - |
+| Safari | 12 | 2018 |
+| iOS | 12 | 2018 |
 
 Edge has no minimum of its own in the list: it is covered by the last two major versions rule, which moves with each release. The same rule applies to every browser the list does not name, and the list also excludes dead browsers and keeps any browser with more than 0.5% of usage.
 

@@ -32,6 +32,17 @@ Theme 6 styles the [design system](/docs/customization/design/design-system/) on
 
 - **hugolify-theme v2.65.0** or later: the theme centres the image blocks and the lists of entries through the blocks' `ui` site defaults;
 - **@uncinq/css-components 1.32.0** and **@uncinq/component-tokens 1.16.0** or later in the site's `node_modules`: the buttons read their letter-spacing from there. Run `npm update` in a site that installed older ones.
+- **hugolify-theme-design-system v1.53.0** or later: it loads the palette of the theme, see [Colours](#colours).
+
+## Colours
+
+With the design system, the colours come from [hugolify-theme-palettes](/docs/customization/design/design-system/palettes/), imported by the theme: **mono** by default, black and white on cool greys. The header takes the brand colour of the palette and the footer its text colour; on dark, black and neutral blocks the outlined buttons take the text colour of the block. Another palette in the site's params:
+
+{{< alert text="`/config/_default/params.yaml`" state="light" >}}
+
+```yml
+palette: sand
+```
 
 ## What the theme sets
 

@@ -35,6 +35,7 @@ Theme 5 opens every page on a dark hero through the core's [hero site defaults](
 - with the design system, **@uncinq/css-components 1.32.0** and **@uncinq/component-tokens 1.16.0** or later in the site's `node_modules`: the buttons read their letter-spacing from there;
 - **hugolify-theme-posts v2.9.2** or later when the site imports it: the title of a post is in its hero, and older versions repeat it under the hero as a second h1;
 - **hugolify-theme-persons v2.15.0** and **hugolify-theme-places v2.8.0** or later when the site imports them: older versions keep the hero's default colours on those pages.
+- **hugolify-theme-design-system v1.53.0** or later, with the design system: it loads the palette of the theme, see [Colours](#colours).
 
 The site's own params win over the theme's, so a project picks another look in its params file:
 
@@ -44,6 +45,16 @@ The site's own params win over the theme's, so a project picks another look in i
 hero:
   ui:
     theme: light
+```
+
+## Colours
+
+With the design system, the colours come from [hugolify-theme-palettes](/docs/customization/design/design-system/palettes/), imported by the theme: **mono** by default, black and white on cool greys. The header and the logo take the brand colour of the palette; the flat offset shadow of the cards stays a theme token. Another palette in the site's params:
+
+{{< alert text="`/config/_default/params.yaml`" state="light" >}}
+
+```yml
+palette: sand
 ```
 
 ## Setup v1

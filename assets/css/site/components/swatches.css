@@ -1,0 +1,19 @@
+/* site/components/swatches.css */
+@layer components {
+  /* The colour strip of the swatches shortcode (layouts/_shortcodes/swatches.html):
+     joined chips, like a coolors palette, framed so the pale ones still show
+     on a white table. */
+  .swatches {
+    border: var(--border-width-sm) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    overflow: hidden;
+    vertical-align: middle;
+  }
+
+  .swatch {
+    background-color: var(--swatch-color);
+    block-size: 1.5rem;
+    inline-size: 1.5rem;
+  }
+}

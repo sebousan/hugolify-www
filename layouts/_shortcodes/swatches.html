@@ -1,0 +1,24 @@
+{{- /*
+  A strip of colour chips, sized for a table cell.
+  One positional parameter per colour: a hex value, optionally named by a role before a colon,
+  the name becoming the tooltip of the chip:
+  {{< swatches "brand:#31173e" "accent:#9c3162" "#bde0fe" >}}
+  Printed on one line, so it never breaks a Markdown table row.
+*/ -}}
+{{- $colours := slice -}}
+{{- $labels := slice -}}
+{{- range .Params -}}
+  {{- $m := findRESubmatch `^(?:([a-z-]+):)?(#[0-9a-fA-F]{3,8})$` . -}}
+  {{- if not $m -}}
+    {{- errorf "swatches: %q is not a hex colour, optionally prefixed by a role (%s)" . $.Position -}}
+  {{- end -}}
+  {{- $hex := index $m 0 2 -}}
+  {{- $role := index $m 0 1 -}}
+  {{- $colours = $colours | append (dict "hex" $hex "label" (cond (ne $role "") (printf "%s %s" $role $hex) $hex)) -}}
+  {{- $labels = $labels | append (cond (ne $role "") (printf "%s %s" $role $hex) $hex) -}}
+{{- end -}}
+<span class="swatches" role="img" aria-label="{{ delimit $labels ", " }}">
+  {{- range $colours -}}
+    <span class="swatch" style="--swatch-color: {{ .hex | safeCSS }}" title="{{ .label }}"></span>
+  {{- end -}}
+</span>

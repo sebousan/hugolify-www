@@ -12,6 +12,7 @@
 @import './site/components/logo.css';
 @import './site/components/main-menu.css';
 @import './site/components/surtitle.css';
+@import './site/components/swatches.css';
 
 /* Layouts */
 @import './site/layouts/footer.css';

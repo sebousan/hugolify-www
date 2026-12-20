@@ -31,12 +31,17 @@ In frontmatter of pages.
 ```yml
 ---
 seo:
-  title: "" # Page meta title
+  title: "" # Page meta title, followed by the site name
   description: "" # Page meta description
+  image: "" # Sharing image, cropped to 1200 × 630
 ---
 ```
 
-{{< alert text="Not editable in Hugolify admin." state="warning" >}}
+{{< alert text="Editable in Hugolify admin, SEO group of the page." state="info" >}}
+
+Each one is optional and replaces, in the search results and the sharing previews only, the title of the page, its description and its featured image. Left empty, the page uses its own, then the description and the image of `/data/seo.yml`.
+
+{{< button url="/docs/admin/cms/sveltia-cms/#seo-field" text="See the SEO field of Sveltia CMS" >}}
 
 ## Hide a page from search engines
 

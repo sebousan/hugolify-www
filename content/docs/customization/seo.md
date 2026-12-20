@@ -1,6 +1,6 @@
 ---
 title: SEO
-description: Edit global SEO…
+description: Edit global SEO / GEO…
 icon: binoculars
 ---
 

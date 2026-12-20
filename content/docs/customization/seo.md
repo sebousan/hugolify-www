@@ -11,12 +11,14 @@ icon: binoculars
 
 ```yml
 color: "#000000" # theme-color, omitted when empty
-title: "" # Global meta title
+title: "" # Site name
 description: "" # Global meta description
 slogan: "" # Slogan of the organization, in the structured data
 ```
 
 {{< alert text="Editable in Hugolify admin." state="info" >}}
+
+The site name is the same everywhere the theme prints it: after the title of each page (`Page title | Site name`), as `og:site_name`, as the text or the alternative text of the logo, and as the name of the website in the structured data. Left empty, `params.title` stands in, then the `title` of the site configuration. Since **hugolify-theme v2.89.0**, see [GetSiteName](/docs/codes/functions/getsitename/).
 
 The description and the slogan also describe the organization in the structured data, in each language.
 

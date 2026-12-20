@@ -252,6 +252,38 @@ Unsplash asks to credit the photographer, as in “Photo by … on Unsplash”. 
 
 The menu of the Add button shows a line under each block, such as “Questions whose answer opens on click” for the FAQ, in the language of the site. A block from another module takes its own from `admin.blocks.{block}._description` in the i18n files.
 
+### Block types and hero written once
+
+{{< badge text="New in v2" state="success" >}}
+
+The generated config lists the block types once, as a {{< blank_link link="https://sveltiacms.app/docs/fieldsets#sharing-variable-types" text="fieldset" >}}, and the blocks field of every collection and index file includes it. The hero goes the same way: it keeps its label and options in each collection, and takes its fields from a fieldset of its own:
+
+```yaml
+collections:
+  - name: pages
+    fields:
+      - name: hero
+        label: Hero
+        widget: object
+        fields:
+          - include: hero
+      - name: blocks
+        widget: list
+        types:
+          - include: blocks
+fieldsets:
+  blocks:
+    - name: faq
+      label: FAQ
+      widget: object
+      fields: [] # the fields of the block
+  hero: [] # surtitle, title, text, ctas, image, video, ui
+```
+
+Copied into each collection, the block types made up over 90 % of the file, several megabytes on a site with many modules. The config is now 8 to 12 times lighter, and the hero takes up to another fifth off. The editor works as before. A collection given its own list of blocks gets a fieldset of its own, `blocks-2`, and a hero with other fields `hero-2`.
+
+Fieldsets need Sveltia CMS 5.11 or later, see [CMS version](/docs/admin/setup/#cms-version). Sveltia CMS checks the items of a fieldset as fields, so the browser console shows a warning for the `description` of each block type; the Add menu still shows it.
+
 ### Dividers
 
 {{< badge text="New in v2" state="success" >}}
@@ -276,6 +308,34 @@ admin:
 The `compute` widget builds a read-only field from the other fields of the entry, and refreshes it as they are typed. No other supported CMS ships an equivalent.
 
 {{< button url="/docs/admin/widgets/compute/" text="See the compute widget" >}}
+
+### SEO field
+
+{{< badge text="New in v2" state="success" >}}
+
+The *SEO* group of each entry is a {{< blank_link link="https://sveltiacms.app/docs/fields/seo" text="SEO field" >}}. It saves the same `seo` object as before (`title`, `description`, `image`), so no content changes and the other CMS keep an object field.
+
+Nothing has to be filled in: left empty, the SEO title and description show the title and description of the page as placeholders, as hugolify-theme falls back to them. A bar below each one compares its length, or the length of the text it falls back to, with what search engines display:
+
+- **Title**: 50 to 60 characters for the whole title tag. The theme writes it as `Page title | Site name`, with the site name of [GetSiteName](/docs/codes/functions/getsitename/) (the title of the site with a theme older than v2.89.0), so the separator and the site name come off the range. With “Un Cinq Studio”, the bar asks for 33 to 43 characters.
+- **Description**: 120 to 160 characters. When the page has no description, the theme uses the one of `data/seo.yml`, which the field cannot show as a placeholder.
+
+The group stays open while it is empty, so editors see at once a page title too long for search results, and folds once a property is filled in. It saves nothing as long as it is empty. As Sveltia CMS only shows the bars of a group always present, its label carries the asterisk of a required field, although nothing in it is required.
+
+Add a button that writes the title and the description with AI, from the title and the body of the entry:
+
+{{< alert text="`/config/_default/params.yaml`" state="light" >}}
+
+```yaml
+admin:
+  fields:
+    seo:
+      use_ai: true
+```
+
+Each editor enters the API key of their AI provider in Sveltia CMS, which then sends the title and the beginning of the body on each click, and nothing else. Pages built with blocks only have no body to start from, and the button stays disabled. It needs Sveltia CMS 5.12 or later.
+
+{{< button url="/docs/customization/seo/" text="See SEO" >}}
 
 ## Icon library
 

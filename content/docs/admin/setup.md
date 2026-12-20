@@ -268,7 +268,7 @@ The CMS script is loaded from unpkg. Set `version` to pin it, for instance while
 
 ```yml
 admin:
-  version: 5.0.2 # a Sveltia CMS release
+  version: 5.14.0 # a Sveltia CMS release
 ```
 
 | CMS | Default |
@@ -279,6 +279,8 @@ admin:
 | Sveltia CMS | `^5` |
 
 Sveltia CMS follows semantic versioning since its release 5.0: `^5` takes every 5.x release, and a major release, which may remove options, waits until `version` asks for it.
+
+The Sveltia CMS config lists the block types and the hero fields once, as [fieldsets](/docs/admin/cms/sveltia-cms/#block-types-and-hero-written-once), which Sveltia CMS reads from its release 5.11. Do not pin an older release: it shows a configuration error at sign-in.
 
 ## Deployments
 

@@ -280,7 +280,7 @@ admin:
 
 Sveltia CMS follows semantic versioning since its release 5.0: `^5` takes every 5.x release, and a major release, which may remove options, waits until `version` asks for it.
 
-The Sveltia CMS config lists the block types and the hero fields once, as [fieldsets](/docs/admin/cms/sveltia-cms/#block-types-and-hero-written-once), which Sveltia CMS reads from its release 5.11. Do not pin an older release: it shows a configuration error at sign-in.
+The Sveltia CMS config lists the block types and the hero fields once, as [fieldsets](/docs/admin/cms/sveltia-cms/#block-types-and-hero-written-once), which Sveltia CMS reads from its release 5.11, and splits the form of each entry into [tabs](/docs/admin/cms/sveltia-cms/#form-tabs), from its release 5.12. Do not pin an older release: it shows a configuration error at sign-in. To stay on 5.11, turn the tabs off with `field_groups: false`.
 
 ## Deployments
 

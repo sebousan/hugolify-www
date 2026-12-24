@@ -284,6 +284,16 @@ Copied into each collection, the block types made up over 90 % of the file, seve
 
 Fieldsets need Sveltia CMS 5.11 or later, see [CMS version](/docs/admin/setup/#cms-version). Sveltia CMS checks the items of a fieldset as fields, so the browser console shows a warning for the `description` of each block type; the Add menu still shows it.
 
+### Form tabs
+
+{{< badge text="New in v2" state="success" >}}
+
+The form of an entry opens on a *Content* tab: the draft, the date, then the title down to the blocks, with the position in the collections that have one. *Relations* holds the categories, tags, authors…, when there are at least three of them (fewer stay in *Content*), and *SEO* the SEO field, the slug and *Do not index*, which used to come after every block. Only the form changes: at the first save of an entry, the taxonomies of a *Relations* tab written between two content fields move below the content in its front matter, and the other keys keep their order. The data files of *Menus* and *Config* keep a single form. To change the tabs, for the whole site or a collection, or turn them off, see [Tabs of the entry form](/docs/admin/collections/#tabs-of-the-entry-form).
+
+Tabs need Sveltia CMS 5.12 or later, see [CMS version](/docs/admin/setup/#cms-version).
+
+{{< blank_link link="https://sveltiacms.app/docs/field-groups" text="See field groups in Sveltia CMS documentation" >}}
+
 ### Dividers
 
 {{< badge text="New in v2" state="success" >}}

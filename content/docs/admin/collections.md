@@ -143,6 +143,65 @@ The default list of each collection is in its file under `collections/fields/`. 
 
 {{< blank_link link="https://github.com/Hugolify/hugolify-admin/tree/v2/layouts/_partials/admin/collections/fields" text="See the fields of each collection in repository" >}}
 
+## Tabs of the entry form
+
+{{< badge text="New in v2" state="success" >}}
+
+The fields of an entry are split into three tabs:
+
+| Tab | Fields |
+| --- | --- |
+| Content | `draft`, `date`, then every field the other tabs do not take: title, description, image, hero, body, blocks, `weight` (*Position*, *Pinned?*), and the fields of a module (the name of a person, the dates of an event…) |
+| Relations | Every taxonomy of the entry (categories, tags, authors…), from three on: fewer stay in *Content* |
+| SEO | `seo`, `slug` and `noIndex` |
+
+The tabs are set once for every CMS, under `field_groups`, in their order. A tab takes fields by their key in the front matter (`noIndex`, not the `no_index` of a list of fields). With `taxonomies: true` it takes every field that fills a taxonomy, whichever module adds it, and with `others: true` every field the other tabs leave; without `others`, the first tab takes them. A tab holding fewer fields than its `min_fields` gives them to the tab taking the others, where they keep their place: *Relations* needs three, so one or two taxonomies stay in *Content*. The list of a site replaces the default one, so repeat every tab. Here the categories stay in *Content*, the position joins the other taxonomies, and the second tab is called *Filing*:
+
+{{< alert text="`/config/_default/params.yaml`" state="light" >}}
+
+```yml
+admin:
+  field_groups:
+    - name: content
+      fields: [categories]
+      others: true
+    - name: relations
+      label: Filing
+      fields: [weight]
+      taxonomies: true
+      min_fields: 3
+    - name: seo
+      fields: [seo, slug, noIndex]
+```
+
+A collection can set its own tabs, under the same key as its other settings: `posts_categories` for the categories of the posts. Here the statutes, expertises and places of the persons stay in *Content*, and the pages keep a single form:
+
+{{< alert text="`/config/_default/params.yaml`" state="light" >}}
+
+```yml
+admin:
+  collections:
+    persons:
+      field_groups:
+        - name: content
+          others: true
+        - name: seo
+          fields: [seo, slug, noIndex]
+    pages:
+      field_groups: false
+```
+
+A tab takes its label from `label`, else from `admin.field_groups.{name}.label` in the i18n files, which name the default tabs. `readonly: true` locks the fields of a tab, and `hidden: true` hides it. A tab left without fields is left out, as *Relations* for a page, and an entry left with a single tab keeps a single form, as the data files of *Menus* and *Config* do. `field_groups: false` turns the tabs off.
+
+Only the form changes: the front matter keeps the same keys and values. Sveltia CMS saves the fields tab after tab, each tab in the order of the list of fields, which the default tabs follow. The first save of an entry only moves the taxonomies of a *Relations* tab written before a content field, as the categories of a publication, below the content. Hugo reads the keys in any order.
+
+An entry opens on its first tab, and Sveltia CMS keeps the tab chosen in a collection until the page is reloaded. A field in error marks its tab, and a save that fails opens the first tab with an error.
+
+| CMS | Result |
+| --- | --- |
+| Sveltia CMS 5.12 or later | Tabs |
+| Decap CMS, Netlify CMS, Static CMS, Pages CMS, CloudCannon, Tina | A single form, in the order of the list of fields |
+
 ## Blocks of a collection
 
 The `blocks` field of every collection offers the blocks of [`admin.blocks.enable`](/docs/admin/blocks/#enable-blocks). To offer a collection a list of its own, set `blocks` on the collection, and name the collection in its `blocks` field:

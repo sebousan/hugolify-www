@@ -28,6 +28,8 @@ css:
   preload: true   # adds <link rel="preload"> for performance
 ```
 
+In production, the stylesheet carries an `integrity` attribute, and the preload the same one since **hugolify-theme v2.90.1**: the browser only reuses a preloaded file whose integrity matches. Before, it downloaded the stylesheet twice.
+
 ## Print CSS
 
 {{< alert text="`/config/default/params.yaml`" state="light" >}}

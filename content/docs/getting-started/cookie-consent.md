@@ -34,7 +34,7 @@ Since {{< badge text="hugolify-theme-bootstrap v1.42.2" state="success" >}} {{< 
 
 The CookieConsent panels take the look of the site. Their CSS is compiled only with `cookie_banner.enable` and `cookieconsent.enable`.
 
-With **hugolify-theme-bootstrap**, the panels take the Bootstrap variables of the site: the colours of the body or the modal, the radius, and the primary and secondary colours on the buttons and toggles. **hugolify-theme v2.90.0** passes both params to Sass. Before, PurgeCSS removed this CSS: the script writes the panels after load, so they are never in `hugo_stats.json`.
+With **hugolify-theme-bootstrap**, the panels take the Bootstrap variables of the site: the colours of the body or the modal, the radius, and the primary and secondary colours on the buttons and toggles. Since **v1.42.4**, also the font and the link colour of the body. **hugolify-theme v2.90.0** passes both params to Sass. Before, PurgeCSS removed this CSS: the script writes the panels after load, so they are never in `hugo_stats.json`.
 
 With **hugolify-theme-design-system**, the panels take the tokens of the design system: the modal tokens for the panels, the button tokens on the primary buttons, the control buttons (like `.btn-close`) on the secondary ones and the close button, and the switch tokens on the toggles. A site that changes one of these tokens changes the panels too. The theme sets the `--cc-*` variables of CookieConsent on `#cc-main`: to change one, set it on `#cc-main` in the CSS of the site, as `:root` would lose. Since **hugolify-theme v2.91.0**, the CookieConsent stylesheet is loaded in the `libs` layer of the design system, so the CSS of the site overrides its rules without `!important`.
 

@@ -126,6 +126,30 @@ Pages CMS 3 edits translations. Hugolify writes its `i18n` from the languages of
 
 The language menu of an entry shows the `label` of each Hugo language, such as *Français*. A *menus* or *config* file saves its languages together, so a required field needs a value in each of them.
 
+## Relations
+
+{{< badge text="New in v2" state="success" >}}
+
+A relation stores the slug Decap and Sveltia CMS store: the name of the file without its extension and language, or the name of the folder of an entry stored as `_index.md`. Two kinds of relation store something else:
+
+| Relation | Stored value | Example |
+| --- | --- | --- |
+| `items` of the [Selected block](/docs/blocks/selected/), head office, other places and awards of the organization | The slug | `audit`, for `content/services/audit.fr.md` or `content/services/audit/_index.fr.md` |
+| `items` and `parent` of the Selected block in a [nested collection](/docs/admin/collections/#nested-collections), such as the pages | The path of the file | `content/about/team/_index.fr.md` |
+| Taxonomies (authors, categories, tags…) and the contact page | The title, as Decap CMS stores it | `Jean Dupont` |
+
+In a nested collection, the slug would lose the folders of the parents. The pages collection also lists every file of `content/`, so a page could share its slug with a post.
+
+The slug needs Pages CMS 3.8.0 or later, which app.pagescms.org runs. On an older self-hosted instance, these relations list nothing.
+
+The theme reads these values and the slugs of the other CMS alike, values saved by an earlier version included, so content edited with any of them keeps working. A title is the one of the language being edited, so a translated category gets a different key in each language.
+
+## Dates
+
+{{< badge text="New in v2" state="success" >}}
+
+A date with a time is saved with its offset, in the `timeZone` of the Hugo config (UTC without one), such as `2026-12-22T10:00:00+01:00`. Every editor picks the time on that clock, wherever they are. Decap and Sveltia CMS save the same time without an offset, which Hugo reads in that time zone, so both give the same date. A date saved before keeps its value until it is edited.
+
 ## Exclude files
 
 Pages CMS cannot filter entries on a field value, as [`filter`](/docs/admin/collections/#add-filter) does elsewhere, so it leaves files out by name. A collection whose entries are files, such as the posts in their date folders, leaves out `_index.md`: the page of the section is edited in the *Index* collection, with its own fields. The language does not count, so `_index.fr.md` is left out too.

@@ -165,7 +165,7 @@ Other additions: a reorder configuration for collections (Sveltia CMS), the [col
 
 An [`icon` shortcode](/docs/shortcodes/icon/) joins the markdown editor as well, for CloudCannon, Decap, Netlify and Sveltia CMS.
 
-Pages CMS 3 edits [multilingual sites](/docs/admin/cms/pages-cms/#multilingual-site), with the same files as Decap and Sveltia CMS.
+Pages CMS 3 edits [multilingual sites](/docs/admin/cms/pages-cms/#multilingual-site), with the same files as Decap and Sveltia CMS. Its [relations](/docs/admin/cms/pages-cms/#relations) store the slug, as the other CMS do (the path of the file in a nested collection), and its [dates](/docs/admin/cms/pages-cms/#dates) the offset of the site's time zone.
 
 ## A lighter Sveltia CMS
 

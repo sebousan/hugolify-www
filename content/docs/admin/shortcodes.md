@@ -56,6 +56,51 @@ admin:
     enable: false
 ```
 
+## Toolbar menus
+
+{{< badge text="New in v2" state="success" >}}
+
+{{< alert text="Sveltia CMS only" state="warning" >}}
+
+The toolbar of the editor groups the shortcodes into menus, rather than listing them all under Insert. By default, *Media* holds the image block and the embeds, *Formatting* the shortcodes that set off a passage, and Insert keeps the link opening in a new window and the button:
+
+{{< alert text="`/config/_default/params.yaml`" state="light" >}}
+
+```yml
+admin:
+  shortcodes:
+    menus:
+      - name: media
+        items: [figure, video, youtube, vimeo, dailymotion, twitch, x, map, qr]
+      - name: formatting
+        items: [alert, alert-block, badge, blockquote, details, icon, span_lang]
+```
+
+The list replaces the default one, and the menus follow its order. Each menu takes:
+
+| Key | Description |
+| --- | --- |
+| `name` | Gives its label, the `admin.shortcodes.menus.{name}.label` translation: *media* and *formatting* have one in every language |
+| `label` | Replaces that label |
+| `icon` | A [Material Symbols](https://fontsource.org/fonts/material-symbols-outlined/glyphs) name, shown in place of the label |
+| `items` | Shortcodes, and items of the Sveltia CMS toolbar: `image`, `table`, `hr`, `more`, and the `bold`, `italic`, `strikethrough`, `code` and `link` buttons |
+
+A shortcode that is not [enabled](#add-or-remove-shortcodes) is left out, so the default menus suit a site offering fewer shortcodes. A menu left with fewer than two items is not written, and its items stay under Insert: a site enabling only `button` gets no menu. A field offering none of the items of a menu does not show it. A name that is neither a shortcode nor an item of the toolbar gets a warning at build time.
+
+The editor has no image of its own: the image block of *Media* inserts images, see [`editor_components`](/docs/admin/fields/#markdown-editor). `false` turns the menus off:
+
+{{< alert text="`/config/_default/params.yaml`" state="light" >}}
+
+```yml
+admin:
+  shortcodes:
+    menus: false
+```
+
+Menus need Sveltia CMS 5.13 or later. An older release ignores them, with a warning in the browser console, see [CMS version](/docs/admin/setup/#cms-version).
+
+{{< blank_link link="https://sveltiacms.app/docs/fields/richtext#toolbar-menus" text="See toolbar menus in Sveltia CMS documentation" >}}
+
 ## Change the fields of a shortcode
 
 {{< badge text="New in v2" state="success" >}}

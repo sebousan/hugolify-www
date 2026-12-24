@@ -86,7 +86,7 @@ admin:
 - `minimal`: `true` keeps the editor compact: Sveltia CMS caps it at 240 px and scrolls past that, Decap CMS shrinks it to the smallest height. `false` lets it grow with the content.
 - `modes`: `rich_text`, `raw`, or both. With both, the toolbar shows a switch, and the editor opens in the first mode listed.
 - `buttons`: the formatting buttons of the rich text toolbar. See the {{< blank_link link="https://sveltiacms.app/en/docs/fields/richtext" text="Sveltia CMS" >}} and {{< blank_link link="https://decapcms.org/docs/widgets/#markdown" text="Decap CMS" >}} documentation for the names.
-- `editor_components`: the components the editor can insert. `body` offers them all by default, the CMS's own `image` and `code-block` plus the [enabled shortcodes](/docs/admin/shortcodes/#add-or-remove-shortcodes). Set, a field offers only the ones listed, so name the shortcodes too: `"['button']"` drops the image and the code block and keeps the `button` shortcode, `"[]"` removes them all.
+- `editor_components`: the components the editor can insert. By default, `body` offers the CMS's `code-block` and the [enabled shortcodes](/docs/admin/shortcodes/#add-or-remove-shortcodes), sorted by label. The CMS's own `image` is left out: images go in through the image block, the `figure` shortcode, which takes a legend and a credit. Set, a field offers only the ones listed, so name the shortcodes too: `"['button']"` keeps only the `button` shortcode, `"[]"` removes them all, and listing `image` brings back the image of the CMS.
 
 {{< alert-block title="Write `modes`, `buttons` and `editor_components` as a quoted string" state="warning" >}}
 The value is copied as is into the CMS config. A YAML list such as `[rich_text, raw]` comes out as a single, invalid mode named `rich_text raw`.
@@ -100,7 +100,7 @@ The value is copied as is into the CMS config. A YAML list such as `[rich_text, 
 | `credit` | Image credits, the `figure` and `video` shortcodes | `true` | `['link']` | `['rich_text']` | None |
 | `legal` | The fine print under the submit button of the *form* block, the legal notice of a real estate | `true` | `['bold', 'italic', 'link']` | `['rich_text']` | None |
 | `llms` | The body of the {{< blank_link link="https://llmstxt.org/" text="llms.txt" >}} and `llms-full.txt` files, in the *config* collection | `false` | All | `['raw']` | None |
-| `body` | The body of an entry | `true` | All | `['rich_text']` | All |
+| `body` | The body of an entry | `true` | All | `['rich_text']` | `code-block` and the shortcodes |
 | `contents` | The inner text of the `details` and `alert-block` shortcodes | `true` | `['bold', 'italic', 'link']` | `['rich_text']` | `['blank_link']` |
 
 | CMS | What applies |

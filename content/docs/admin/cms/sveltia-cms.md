@@ -90,7 +90,7 @@ admin:
 
 Since {{< badge text="hugolify-admin v1.0.0" state="success" >}}
 
-The enabled shortcodes join the markdown editor, as with Decap CMS.
+The enabled shortcodes join the markdown editor, as with Decap CMS. The toolbar groups them into [menus](/docs/admin/shortcodes/#toolbar-menus), *Media* and *Formatting*, rather than listing them all under Insert (Sveltia CMS 5.13 or later).
 
 {{< button url="/docs/admin/shortcodes/" text="See shortcodes" >}}
 

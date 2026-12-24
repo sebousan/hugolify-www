@@ -58,7 +58,7 @@ Keep your content modules (`hugolify-theme-posts`, `hugolify-theme-projects`…)
 Each styling module ships its own `postcss.config.cjs` and points Hugo at it, through the `css.postcss` param set in the module's own `hugo.yaml`. The `postcss.config.js` at the root of your project is no longer read: delete it.
 
 {{< alert-block title="PurgeCSS" state="warning" >}}
-With **hugolify-theme-bootstrap**, the module's config keeps the v1 PurgeCSS setup. If your own config had safelist entries of its own, keep them in a `postcss.config.cjs` at the project root, which replaces the module's. See [PostCSS](/docs/customization/design/bootstrap/postcss/#override-the-config).
+With **hugolify-theme-bootstrap**, the module's config keeps the v1 PurgeCSS setup. If your own config had safelist entries of its own, list them in `assets/_jsconfig/purgecss.safelist.cjs`: the module's config adds them to its own. See [Your own entries](/docs/customization/design/bootstrap/postcss/#your-own-entries).
 {{< /alert-block >}}
 
 The PostCSS pipeline needs Node.js 24.5 or later (22.20 on Node 22), see [Prerequisites](/docs/getting-started/prerequisites/#nodejs).

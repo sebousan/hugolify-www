@@ -56,6 +56,8 @@ vimeo: false     # default false, Vimeo API
 youtube: false   # default false, YouTube API
 ```
 
+`main.css` follows the same params: it imports the CSS of Splide, Leaflet and Pagefind only with `carousel`, `map` and `search.enable`. Since **hugolify-theme-design-system v1.53.4**, it also leaves out the animation CSS without `animation: true`.
+
 ### Map tiles
 
 ```yml

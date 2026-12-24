@@ -34,8 +34,12 @@ bootstrap:
 {{< alert text="`/config/default/params.yaml`" state="light" >}}
 
 ```yml
-animation: false # default true, Set true to enable
+animation: false # default false, Set true to enable
 ```
+
+The param loads the script and writes the `data-anim` attributes it reveals. Without it, the stylesheet leaves out the animation CSS too, since **hugolify-theme-bootstrap v1.42.0** with **hugolify-theme v2.89.0**, which passes the param to Sass. With an older theme, the CSS stays in.
+
+{{< alert text="Animations missing in production only: before **hugolify-theme-bootstrap v1.41.5**, PurgeCSS removed their rules, see [The safelist](/docs/customization/design/bootstrap/postcss/#the-safelist)." state="warning" >}}
 
 ### Blocks
 

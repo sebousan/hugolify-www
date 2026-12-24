@@ -29,13 +29,17 @@ yarn build:search
 
 ### PostCSS
 
-With **hugolify-theme-bootstrap**, add this entry to the PurgeCSS safelist of your own config, see [Override the config](/docs/customization/design/bootstrap/postcss/#override-the-config).
+With **hugolify-theme-bootstrap**, keep the Pagefind UI from PurgeCSS: its script writes it after load. List it in the safelist of your project, see [Your own entries](/docs/customization/design/bootstrap/postcss/#your-own-entries).
+
+{{< alert text="`/assets/_jsconfig/purgecss.safelist.cjs`" state="light" >}}
 
 ```js
-safelist: {
+module.exports = {
   deep: [/^pagefind-ui/]
-}
+};
 ```
+
+Before **hugolify-theme-bootstrap v1.42.0**, add it to the safelist of your own config, see [Override the config](/docs/customization/design/bootstrap/postcss/#override-the-config).
 
 ## Documentation
 

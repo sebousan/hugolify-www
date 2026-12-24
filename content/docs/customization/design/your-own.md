@@ -36,6 +36,27 @@ The theme finds your module through a handful of files and params, nothing else:
 
 `css/main.css` and `js/main.js` are executed as Hugo templates: they can read the site params, which is how a site turns a feature on without touching the module.
 
+A Sass stylesheet is not a template. Since **hugolify-theme v2.89.0**, the theme passes it the features a site turns on, in the `hugo:vars` namespace, as the strings `"true"` or `"false"`:
+
+| Variable | `"true"` when | Since |
+| --- | --- | --- |
+| `animation` | `animation: true` | hugolify-theme v2.89.0 |
+| `cookieconsent` | `cookie_banner.enable` and `cookie_banner.cookieconsent.enable` | hugolify-theme v2.90.0 |
+
+Read them with `map.get`, which returns `null` with an older theme where `hugo.$animation` would fail the build:
+
+```scss
+@use "sass:map";
+@use "sass:meta";
+@use "hugo:vars" as hugo;
+
+$hugo-animation: map.get(meta.module-variables("hugo"), "animation");
+
+@if $hugo-animation != "false" {
+  // the animation rules, kept with an older theme
+}
+```
+
 {{< alert text="`/hugo.yaml` of your module" state="light" >}}
 
 ```yml

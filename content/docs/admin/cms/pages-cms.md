@@ -171,6 +171,23 @@ The name is compared at every level of the folder. A collection whose entries ar
 
 The rich-text editor has its own *Editor / Source* switch, so the `minimal`, `modes` and `buttons` params of the markdown fields do not apply. See [Markdown editor](/docs/admin/fields/#markdown-editor).
 
+## Shortcodes
+
+{{< badge text="New in v2" state="success" >}}
+
+Pages CMS has no form for a shortcode: each enabled [shortcode](/docs/admin/shortcodes/) becomes a snippet of the rich-text editor. Type `/` and its label to insert its text, its arguments left empty, then fill them in:
+
+```go-html-template
+{{</* button text="" url="" class="" blank=false */>}}
+```
+
+- A field offers the snippets of its [`editor_components`](/docs/admin/fields/#markdown-editor), as the other CMS offer their editor components: every enabled shortcode in `body`, `blank_link` in the inner text of `details` and `alert-block`.
+- A boolean is written without quotes, `blank=false`, so that Hugo reads a boolean. The markers of the [map](/docs/shortcodes/map/) are written between backticks, as their JSON holds double quotes of its own.
+- A paired shortcode, such as `details`, comes with a placeholder for its inner text, which stays editable in the visual editor.
+- The visual editor keeps every shortcode as it is written, arguments and line breaks included.
+
+Snippets need Pages CMS 3.0 or later. Pages CMS offers none inside a table cell.
+
 ## Map and coordinates
 
 Pages CMS has no map widget. The [Places](/docs/sections/places/) and [Real estates](/docs/sections/realestates/) sections, and the [Map block](/docs/blocks/map/), get a `coordinates` object with `lat` and `lng` fields instead of the location picker. The map itself is displayed the same.

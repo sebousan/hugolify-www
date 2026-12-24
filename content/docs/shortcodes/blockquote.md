@@ -72,7 +72,7 @@ image: "" # image
   - [CloudCannon](/docs/admin/cms/cloudcannon/) {{< badge text="Available" state="success" >}} {{< badge text="Since v1.0.0" state="info" >}}
   - [Decap CMS](/docs/admin/cms/decap-cms/) {{< badge text="Available" state="success" >}}
   - [Netlify CMS](/docs/admin/cms/netlify-cms/) {{< badge text="Available" state="success" >}}
-  - [Pages CMS](/docs/admin/cms/pages-cms/) {{< badge text="Not available" state="danger" >}}
+  - [Pages CMS](/docs/admin/cms/pages-cms/) {{< badge text="Available" state="success" >}}
   - [Sveltia CMS](/docs/admin/cms/sveltia-cms/) {{< badge text="Available" state="success" >}} {{< badge text="Since v1.0.0" state="info" >}}
   - [Tina CMS](/docs/admin/cms/tina-cms/) {{< badge text="Not available" state="danger" >}}
 

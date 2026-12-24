@@ -108,7 +108,7 @@ The value is copied as is into the CMS config. A YAML list such as `[rich_text, 
 | Decap CMS, Netlify CMS, Sveltia CMS | `minimal`, `modes`, `buttons` and `editor_components` |
 | Static CMS | `minimal`, `modes` and `buttons`. Hugolify registers no shortcodes there, so `editor_components` is left out. |
 | CloudCannon | `minimal` only: `true` gives a resizable editor 150 px high. There is no raw mode. |
-| Pages CMS | None. The rich-text editor has its own *Editor / Source* switch. |
+| Pages CMS | `editor_components`, for its shortcodes, offered as [snippets](/docs/admin/cms/pages-cms/#shortcodes). The rich-text editor has its own *Editor / Source* switch. |
 | TinaCMS | None. The rich-text toolbar has its own raw markdown button. |
 
 ## Collapse blocks

@@ -6,9 +6,9 @@ weight: 9
 icon: braces
 ---
 
-{{< alert text="Available for CloudCannon, Decap CMS, Netlify CMS and Sveltia CMS" state="warning" >}}
+{{< alert text="Available for CloudCannon, Decap CMS, Netlify CMS, Pages CMS and Sveltia CMS" state="warning" >}}
 
-The enabled [shortcodes](/docs/shortcodes/) join the markdown editor of the body: editors insert them from the toolbar and fill in a form, rather than typing their syntax.
+The enabled [shortcodes](/docs/shortcodes/) join the markdown editor of the body: editors insert them from the toolbar and fill in a form, rather than typing their syntax. Pages CMS has no form: it inserts the text of the shortcode, its arguments to fill in, see [Shortcodes in Pages CMS](/docs/admin/cms/pages-cms/#shortcodes).
 
 ## Add or remove shortcodes
 
@@ -177,6 +177,10 @@ layouts/
 ### CloudCannon
 
 CloudCannon reads a snippet of its own, `/layouts/_partials/admin/cms/cloudcannon/shortcodes/note.js`, declaring the arguments of the shortcode. Start from one of the module.
+
+### Pages CMS
+
+Nothing to add: the snippet is written from the fields file. A shortcode that is paired, positional or self-closed is named in a list at the top of `/layouts/_partials/admin/cms/pagescms/snippets.html`, as is an argument whose value holds double quotes, written between backticks.
 
 ### Enable it
 

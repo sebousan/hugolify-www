@@ -5,7 +5,7 @@ analytics:
   plausible:
     script_id: pa-oK23NHWTjE3Tocm0Dc0rl
 carousel: false
-map: false
+map: true # the demo of /docs/shortcodes/map/; Leaflet loads only on pages with a map
 search:
   enable: true
   layout: drawer

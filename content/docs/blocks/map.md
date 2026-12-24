@@ -18,12 +18,17 @@ blocks:
       title: '' # string (optional)
       text: '' # markdown (optional)
     show_places: false # boolean (optional *)
+    markers: [] # list, one marker per entry (optional *)
+      - title: '' # string (optional)
+        text: '' # markdown (optional)
+        cta: {} # (optional)
+        location: {} # GeoJSON point, or coordinates
     location: {} # GeoJSON point, from the CMS map widget (optional *)
     coordinates: {} # (optional *)
       lat: '' # float
       lng: '' # float
-    zoom: 13 # [1…20] (optional)
-    marker_hidden: false # boolean, renders the map without its marker (optional)
+    zoom: 15 # [1…20], with a single marker (optional, default 15, 16 with marker_hidden)
+    marker_hidden: false # boolean, centres the map on the first marker and shows none (optional)
     ui: {} # (optional)
       theme: '' # [accent, black, dark, highlight, light, neutral, white] (optional)
       grid: '' # [xsmall, small, medium, large, container, full] (optional)
@@ -31,11 +36,41 @@ blocks:
       align: '' # [start, center, end] (optional)
 ```
 
-\* Pick one: `location` (the CMS map widget), `coordinates` (an object with `lat` and `lng`), or `show_places` (one marker per page of your places section). `show_places` wins over the other two.
+\* Pick one: `show_places` (one marker per page of your places section), `markers` (a list typed in the block), or the pin of the block, `location` (the CMS map widget) or `coordinates` (an object with `lat` and `lng`). `show_places` wins over the others, and `markers` over the pin of the block.
+
+The CMS leaves the zoom empty: the theme then takes 15, or 16 with `marker_hidden`. Blocks saved by earlier versions of hugolify-admin keep the `zoom: 13` the CMS filled in. With several markers, the map fits them all and ignores the zoom.
 
 See [Common keys](/docs/blocks/overview/#common-keys) for `heading`, `footing` and the full `ui` reference.
 
 {{< button url="https://demo.hugolify.io/blocks/map/" text="Demo visual renderer" blank="true" >}}
+
+### Markers
+
+Since {{< badge text="hugolify-theme v2.86.0" state="info" >}}
+
+Each entry of `markers` takes its position as the block does, `location` or `coordinates`. Its `title`, `text` and `cta`, all optional, fill the popup that opens on a click on its marker. An entry without a position is left out:
+
+{{< alert text="`/content/_index.md`" state="light" >}}
+
+```yml
+blocks:
+  - type: map
+    markers:
+      - title: Bordeaux
+        text: 12 rue Sainte-Catherine
+        cta:
+          text: Directions
+          url: https://www.openstreetmap.org/directions?to=44.8378,-0.5792
+          link: true
+        coordinates:
+          lat: 44.8378
+          lng: -0.5792
+      - coordinates:
+          lat: 44.6586
+          lng: -1.1689
+```
+
+The CMS offers the list as *Markers*, below the position of the block. Each marker gets the same position field as the block, the map picker or `coordinates`, and starts at the default position of the map. With `show_places`, each place fills the popup of its marker with its title, its address and a link to its page.
 
 ## Files
 
@@ -73,3 +108,5 @@ See [Common keys](/docs/blocks/overview/#common-keys) for `heading`, `footing` a
 {{< alert-block state="warning" >}}
 CloudCannon, Pages CMS and Tina CMS have no map widget, so the admin gives them a `coordinates` object with `lat` and `lng` fields instead of the `location` picker. The block itself works the same.
 {{< /alert-block >}}
+
+Every CMS offers `markers` as *Markers* and `marker_hidden` as *Hide the markers*. The first v2 releases of hugolify-admin left both out.

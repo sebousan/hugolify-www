@@ -34,14 +34,14 @@ admin:
       - qr
       - span_lang
       - twitch
-      - twitter
       - video
       - vimeo
+      - x
       - youtube
 ```
 
 {{< alert-block title="New in v2" state="info" >}}
-The [`icon` shortcode](/docs/shortcodes/icon/) joins the default list.
+The [`icon` shortcode](/docs/shortcodes/icon/) joins the default list. `twitter` becomes `x`, the name of the shortcode in Hugo: rename it in `enable`, in an `editor_components` list and in the menus, the build warns about a `twitter` left there.
 {{< /alert-block >}}
 
 ## Disable shortcodes

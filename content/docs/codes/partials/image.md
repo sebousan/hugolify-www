@@ -69,7 +69,6 @@ The provider is told by the URL of the image:
 - {{< blank_link link="https://gohugo.io/content-management/image-processing/" text="Hugo image processing" >}}, for the images of the repository
 - {{< blank_link link="https://cloudinary.com/" text="Cloudinary" >}}
 - {{< blank_link link="https://uploadcare.com/" text="Uploadcare" >}}
-- {{< blank_link link="https://unsplash.com/" text="Unsplash" >}}, for the stock photos inserted by Sveltia CMS, resized on the fly by {{< blank_link link="https://docs.imgix.com/apis/rendering" text="Imgix" >}}
 - {{< blank_link link="https://picsum.photos/" text="Lorem Picsum" >}}, for the stock photos inserted by Sveltia CMS, sized through their URL and always cropped around the center
 - {{< blank_link link="https://developers.cloudflare.com/images/optimization/transformations/" text="Cloudflare" >}}, for the images of a zone where Cloudflare transforms images by URL, such as the custom domain of an R2 bucket, resized on the fly
 - Any other image URL, such as a bucket without an image service or an image inserted by its URL: Hugo downloads it at build time and processes it as an image of the repository, see [Remote images](#remote-images)

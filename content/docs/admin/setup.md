@@ -125,7 +125,7 @@ admin:
       public_key: # your uploadcare public api key
       tabs: # uploadcare only, the sources offered, e.g. "['file', 'url', 'gdrive']"
 
-    providers: # for sveltia-cms, the stock photos offered, e.g. [unsplash, pexels, pixabay], false to hide them
+    providers: # for sveltia-cms, the stock photos offered, e.g. [pexels, pixabay, wikimedia_commons], false to hide them
 
     # Conversion on upload, Sveltia CMS only
     transformations:

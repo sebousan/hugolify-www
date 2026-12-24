@@ -226,22 +226,21 @@ The Asset Library accepts any file a field accepts: its size limit is the larges
 
 {{< badge text="New in v2" state="success" >}}
 
-Editors search and insert free photos without leaving the CMS, each one entering the API key of the service in Sveltia CMS. Hugolify displays them like any other image:
+Editors search and insert free photos without leaving the CMS. Pexels and Pixabay ask each editor for the API key of the service in Sveltia CMS. Hugolify displays the photos like any other image:
 
-- **Pexels** and **Pixabay** forbid hotlinking: the photo is downloaded into the media folder, then processed by Hugo.
-- **Unsplash** is hotlinked: the field stores an `images.unsplash.com` URL, which hugolify-theme resizes, crops and converts on the fly through the Imgix parameters of Unsplash, as it does with Cloudinary and Uploadcare.
-- **Lorem Picsum** is hotlinked too: the field stores a `picsum.photos/id/…` URL, which hugolify-theme sizes through its path, in WebP. Picsum always crops around the center, whatever the crop anchor. Its pictures come without description: write the alternative text.
+- **Pexels**, **Pixabay** and **Wikimedia Commons** are not hotlinked: the photo is downloaded into the media folder, then processed by Hugo. Wikimedia Commons only offers photos in the public domain or under the CC0 or CC BY license.
+- **Lorem Picsum** is hotlinked: the field stores a `picsum.photos/id/…` URL, which hugolify-theme sizes through its path, in WebP. Picsum always crops around the center, whatever the crop anchor. Its pictures come without description: write the alternative text.
 
-Out of the box, Sveltia CMS offers all four services, Lorem Picsum to every editor as it needs no key. Pick the ones offered, or set `false` to hide them:
+Out of the box, Sveltia CMS offers all four services, Lorem Picsum and Wikimedia Commons to every editor as they need no key. Pick the ones offered, or set `false` to hide them:
 
 ```yaml
 admin:
   media:
-    providers: [unsplash, pexels, pixabay]
+    providers: [pexels, pixabay, wikimedia_commons]
 ```
 
 {{< alert-block title="Credit the photographer" state="info" >}}
-Unsplash asks to credit the photographer, as in “Photo by … on Unsplash”. Sveltia CMS offers to copy the credit when inserting the photo: paste it into the Credit field of the image, displayed under it.
+Pexels and Pixabay ask for a credit to the photographer, and the CC BY license of a Wikimedia Commons photo requires one, with the author and the license. Sveltia CMS offers to copy the credit when inserting the photo: paste it into the Credit field of the image, displayed under it. Anyone can upload to Wikimedia Commons: check the page of the photo for its author and license.
 {{< /alert-block >}}
 
 {{< button url="/docs/codes/partials/image/" text="See the image partial" >}}

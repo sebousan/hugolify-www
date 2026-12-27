@@ -136,10 +136,13 @@ These params decide which controls the editor **sees**, never what they hold: no
 
 In Decap CMS and Sveltia CMS, some selects show only the fields that apply to their value:
 
-- **Layout**: the carousel settings appear with the carousel layout, the scroll snap with the grid layout. While no layout is chosen, the block follows the default of its type, from the `blocks` file of the *config* collection, so neither shows. The blocks without a layout (*comparison*, *datas*, *informations*) always show their scroll snap.
+- **Layout**: the carousel settings appear with the carousel layout, the scroll snap with the grid layout. While no layout is chosen, the block follows the default of its type, from the `blocks` file of the *config* collection, which the form can't tell, so both show. The blocks without a layout (*comparison*, *datas*, *informations*) always show their scroll snap.
 - **Source**, in the selection blocks: a manual selection shows the items, a taxonomy its terms, the children of a page the parent page.
 
-Hiding is visual only: a hidden field keeps its value, and the other CMS show every field.
+The other CMS show every field. The two CMS don't hide a field the same way:
+
+- **Decap CMS** hides it on screen only: it keeps its value.
+- **Sveltia CMS** (5.18 or later) uses its [conditional fields](https://sveltiacms.app/docs/conditional-fields): a hidden field is left out of the file when the entry is saved. Switching the select back while editing brings the value back, saving drops it. The theme doesn't read these fields when the select hides them, so the page stays the same.
 
 `toggle` maps each value of the select to the fields it shows:
 
@@ -155,7 +158,7 @@ admin:
       toggle: false # every field shown, whatever the source
 ```
 
-- A field that no value lists is always shown. The empty key, `''`, lists the fields shown while the select is empty.
+- A field that no value lists is always shown. The empty key, `''`, lists the fields shown while the select is empty and has no default: the module lists both layout fields there.
 - `false` shows every field.
 - The `layout` map is merged value by value with the one of the module, and the `selected_source` map is laid over the one computed from the collections.
 - Both settings apply to every block at once.

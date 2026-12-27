@@ -191,7 +191,7 @@ admin:
       field_groups: false
 ```
 
-A tab takes its label from `label`, else from `admin.field_groups.{name}.label` in the i18n files, which name the default tabs. `readonly: true` locks the fields of a tab, and `hidden: true` hides it. A tab left without fields is left out, as *Relations* for a page, and an entry left with a single tab keeps a single form, as the data files of *Menus* and *Config* do. `field_groups: false` turns the tabs off.
+A tab takes its label from `label`, else from `admin.field_groups.{name}.label` in the i18n files, which name the default tabs. `readonly: true` locks the fields of a tab, and `hidden: true` hides it. A tab left without fields is left out, as *Relations* for a page, and an entry left with a single tab keeps a single form, as the data files of *Menus* and *Config* do. A tab named after a folded field, as *SEO* with the `seo` group, shows it unfolded: the tab already sets it apart. `field_groups: false` turns the tabs off.
 
 Only the form changes: the front matter keeps the same keys and values. Sveltia CMS saves the fields tab after tab, each tab in the order of the list of fields, which the default tabs follow. The first save of an entry only moves the taxonomies of a *Relations* tab written before a content field, as the categories of a publication, below the content. Hugo reads the keys in any order.
 

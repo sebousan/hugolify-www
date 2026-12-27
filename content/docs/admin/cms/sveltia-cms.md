@@ -337,7 +337,7 @@ Nothing has to be filled in: left empty, the SEO title and description show the 
 - **Title**: 50 to 60 characters for the whole title tag. The theme writes it as `Page title | Site name`, with the site name of [GetSiteName](/docs/codes/functions/getsitename/) (the title of the site with a theme older than v2.89.0), so the separator and the site name come off the range. With “Un Cinq Studio”, the bar asks for 33 to 43 characters.
 - **Description**: 120 to 160 characters. When the page has no description, the theme uses the one of `data/seo.yml`, which the field cannot show as a placeholder.
 
-The group stays open while it is empty, so editors see at once a page title too long for search results, and folds once a property is filled in. It saves nothing as long as it is empty. As Sveltia CMS only shows the bars of a group always present, its label carries the asterisk of a required field, although nothing in it is required.
+In the *SEO* tab, which holds it with the slug, the group is always open. Without tabs, it stays open while it is empty, so editors see at once a page title too long for search results, and folds once a property is filled in. It saves nothing as long as it is empty. As Sveltia CMS only shows the bars of a group always present, its label carries the asterisk of a required field, although nothing in it is required.
 
 Add a button that writes the title and the description with AI, from the title and the body of the entry:
 

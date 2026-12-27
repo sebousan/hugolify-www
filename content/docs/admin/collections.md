@@ -414,24 +414,67 @@ Sveltia CMS rejects a config whose `thumbnail` names no field of the collection,
 
 ## Add view filters
 
-`view_filters` adds filters above the list: each one shows only the entries whose field matches its pattern.
+`view_filters` adds a Filter menu above the list of entries.
+
+### Taxonomy filters
+
+{{< badge text="New in v2" state="success" >}}
+
+With Sveltia CMS 5.22 or later, every collection that has taxonomies gets a filter on each of them, with nothing to set: the posts of a site can be filtered by author, category, tag or expertise. Each filter lists the values the entries have, new ones included, and *None* finds the entries without a value. Several values of one field match any of them, and filters on several fields must all match.
+
+This comes from the default list, `admin.view_filters`, whose `taxonomies: true` stands for a filter on each field of the collection that fills a taxonomy, whichever module adds it. A collection without taxonomies, such as the pages, gets no menu. To turn the filters off on every collection:
+
+{{< alert text="`/config/_default/params.yaml`" state="light" >}}
+
+```yml
+admin:
+  view_filters: false
+```
+
+### Filters of a collection
+
+A collection can set its own list, which replaces the default one: repeat `taxonomies: true` to keep the taxonomy filters, and `view_filters: false` leaves a collection without filters. A filter with a `pattern` shows only the entries whose field matches it:
 
 {{< alert text="`/config/_default/params.yaml`" state="light" >}}
 
 ```yml
 admin:
   collections:
-    pages:
+    posts:
       view_filters:
+        - taxonomies: true
         - label: 'Posts published in 2020'
           field: date
           pattern: '2020'
         - label: 'Drafts'
           field: draft
           pattern: true
+    persons:
+      view_filters: false
 ```
 
 A pattern keeps its type: `true` matches a boolean field, `'2020'` a text. Static CMS gets the filters in its own `{ filters }` object, each named after its label.
+
+With Sveltia CMS, a filter can also give a `field` and no pattern, listing the values of that field like a taxonomy filter. Its label is optional, the label of the field by default, and `taxonomies: true` leaves out a field the list already filters that way:
+
+{{< alert text="`/config/_default/params.yaml`" state="light" >}}
+
+```yml
+admin:
+  collections:
+    posts:
+      view_filters:
+        - taxonomies: true
+        - field: tags
+          label: 'Topic'
+```
+
+The field has to be a Boolean, Relation, Select, String or simple List field, which taxonomies are, else Sveltia CMS shows a configuration error at sign-in.
+
+| CMS | Result |
+| --- | --- |
+| Sveltia CMS 5.22 or later | Every filter, taxonomy filters by default |
+| Decap CMS, Netlify CMS, Static CMS | The filters with a label and a pattern; `taxonomies: true` and filters without a pattern are left out |
 
 ## Add view groups
 

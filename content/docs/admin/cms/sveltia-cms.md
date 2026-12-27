@@ -264,8 +264,13 @@ collections:
       - name: hero
         label: Hero
         widget: object
-        fields:
-          - include: hero
+        field_groups: # its tabs, see Form tabs
+          - name: content
+            fields:
+              - include: hero
+          - name: ui
+            fields:
+              - include: hero-ui
       - name: blocks
         widget: list
         types:
@@ -276,10 +281,11 @@ fieldsets:
       label: FAQ
       widget: object
       fields: [] # the fields of the block
-  hero: [] # surtitle, title, text, ctas, image, video, ui
+  hero: [] # surtitle, title, text, ctas, image, video
+  hero-ui: [] # ui
 ```
 
-Copied into each collection, the block types made up over 90 % of the file, several megabytes on a site with many modules. The config is now 8 to 12 times lighter, and the hero takes up to another fifth off. The editor works as before. A collection given its own list of blocks gets a fieldset of its own, `blocks-2`, and a hero with other fields `hero-2`.
+Copied into each collection, the block types made up over 90 % of the file, several megabytes on a site with many modules. The config is now 8 to 12 times lighter, and the hero takes up to another fifth off. The editor works as before. A collection given its own list of blocks gets a fieldset of its own, `blocks-2`, and a hero with other fields `hero-2`. With its tabs turned off (`admin.fields.hero.field_groups: false`), the hero keeps a single form and a single fieldset, `fields: [{ include: hero }]`.
 
 Fieldsets need Sveltia CMS 5.11 or later, see [CMS version](/docs/admin/setup/#cms-version). Sveltia CMS checks the items of a fieldset as fields, so the browser console shows a warning for the `description` of each block type; the Add menu still shows it.
 
@@ -289,7 +295,9 @@ Fieldsets need Sveltia CMS 5.11 or later, see [CMS version](/docs/admin/setup/#c
 
 The form of an entry opens on a *Content* tab: the draft, the date, then the title down to the blocks, with the position in the collections that have one. *Relations* holds the categories, tags, authors…, when there are at least three of them (fewer stay in *Content*), and *SEO* the SEO field, the slug and *Do not index*, which used to come after every block. Only the form changes: at the first save of an entry, the taxonomies of a *Relations* tab written between two content fields move below the content in its front matter, and the other keys keep their order. The data files of *Menus* and *Config* keep a single form. To change the tabs, for the whole site or a collection, or turn them off, see [Tabs of the entry form](/docs/admin/collections/#tabs-of-the-entry-form).
 
-Tabs need Sveltia CMS 5.12 or later, see [CMS version](/docs/admin/setup/#cms-version).
+Each block has two tabs of its own: *Content*, and *Appearance* for its *Layout & appearance*, shown unfolded. The items of a pushes block and the hero get them too. See [Tabs of a block](/docs/admin/collections/#tabs-of-a-block).
+
+Tabs need Sveltia CMS 5.12 or later, and the tabs of a block 5.24 or later, see [CMS version](/docs/admin/setup/#cms-version).
 
 {{< blank_link link="https://sveltiacms.app/docs/field-groups" text="See field groups in Sveltia CMS documentation" >}}
 

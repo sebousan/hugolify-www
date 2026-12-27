@@ -280,11 +280,12 @@ admin:
 
 Sveltia CMS follows semantic versioning since its release 5.0: `^5` takes every 5.x release, and a major release, which may remove options, waits until `version` asks for it.
 
-The Sveltia CMS config lists the block types and the hero fields once, as [fieldsets](/docs/admin/cms/sveltia-cms/#block-types-and-hero-written-once), which Sveltia CMS reads from its release 5.11, and splits the form of each entry into [tabs](/docs/admin/cms/sveltia-cms/#form-tabs), from its release 5.12. It also gives each collection [taxonomy filters](/docs/admin/collections/#taxonomy-filters), which need its release 5.22. An older release shows a configuration error at sign-in. To pin one, turn off what it lacks:
+The Sveltia CMS config lists the block types and the hero fields once, as [fieldsets](/docs/admin/cms/sveltia-cms/#block-types-and-hero-written-once), which Sveltia CMS reads from its release 5.11, and splits the form of each entry into [tabs](/docs/admin/cms/sveltia-cms/#form-tabs), from its release 5.12, and the form of each block from its release 5.24. It also gives each collection [taxonomy filters](/docs/admin/collections/#taxonomy-filters), which need its release 5.22. An older release shows a configuration error at sign-in. To pin one, turn off what it lacks:
 
 | Pinned release | Set in `admin` |
 | --- | --- |
-| 5.12 to 5.21 | `view_filters: false` (and no filter without a pattern) |
+| 5.22 to 5.23 | `blocks.field_groups: false` and `fields.hero.field_groups: false` |
+| 5.12 to 5.21 | the same, and `view_filters: false` (and no filter without a pattern) |
 | 5.11 | the same, and `field_groups: false` |
 
 The [menus of the toolbar](/docs/admin/shortcodes/#toolbar-menus) need its release 5.13: an older one ignores them, with a warning in the browser console.

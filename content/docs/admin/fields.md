@@ -30,6 +30,8 @@ admin:
 
 A field of the list takes its own settings next to its name, as `image` does here.
 
+Next to `fields`, `admin.fields.hero.field_groups` sets the tabs of the hero, see [Tabs of a block](/docs/admin/collections/#tabs-of-a-block).
+
 The fields of a collection, of a block and of a config file change the same way, see [Collections](/docs/admin/collections/#override-fields-available-for-a-collection), [Blocks](/docs/admin/blocks/#change-the-fields-of-a-block) and [The fields of a config file](#the-fields-of-a-config-file).
 
 ## Options of a select field

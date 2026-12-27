@@ -202,6 +202,45 @@ An entry opens on its first tab, and Sveltia CMS keeps the tab chosen in a colle
 | Sveltia CMS 5.12 or later | Tabs |
 | Decap CMS, Netlify CMS, Static CMS, Pages CMS, CloudCannon, Tina | A single form, in the order of the list of fields |
 
+### Tabs of a block
+
+Each block opens on a *Content* tab, its heading, items, buttons and other content, and moves its *Layout & appearance* (`ui`: theme, grid, alignment, layout…) to an *Appearance* tab, where it shows unfolded. The items of a pushes block, which have their own `ui`, get the same two tabs, and so does the hero of an entry: its title, text, buttons, image and video in *Content*, its theme, alignments and darkening in *Appearance*. A block or an item without `ui` keeps a single form. When a tab holds a single folded object, such as the heading of a title block, it shows it unfolded too.
+
+The tabs are set under `admin.blocks.field_groups`, next to `admin.blocks.enable`, with the same rules as the tabs of an entry, except `taxonomies`. Here the images of a block get a tab of their own, before *Appearance*:
+
+{{< alert text="`/config/_default/params.yaml`" state="light" >}}
+
+```yml
+admin:
+  blocks:
+    field_groups:
+      - name: content
+        others: true
+      - name: media
+        label: Media
+        fields: [image, images, gallery, video]
+      - name: ui
+        fields: [ui]
+```
+
+The objects of a block (heading, author of a quote…) keep a single form, whatever the tabs. The labels of the default tabs come from `admin.field_groups.content.label` and `admin.field_groups.ui.label` in the i18n files. Only the form changes: a block saved from tabs is the same as one saved from a single form, keys and values. `field_groups: false` under `blocks` turns the tabs off.
+
+The hero sets its own tabs, under `admin.fields.hero.field_groups`, next to the `fields` that replace its subfields, with the same rules and the same default. Here the hero keeps a single form, and the blocks keep their tabs:
+
+{{< alert text="`/config/_default/params.yaml`" state="light" >}}
+
+```yml
+admin:
+  fields:
+    hero:
+      field_groups: false
+```
+
+| CMS | Result |
+| --- | --- |
+| Sveltia CMS 5.24 or later | Tabs in each block and in the hero |
+| Decap CMS, Netlify CMS, Static CMS, Pages CMS, CloudCannon, Tina | A single form |
+
 ## Blocks of a collection
 
 The `blocks` field of every collection offers the blocks of [`admin.blocks.enable`](/docs/admin/blocks/#enable-blocks). To offer a collection a list of its own, set `blocks` on the collection, and name the collection in its `blocks` field:

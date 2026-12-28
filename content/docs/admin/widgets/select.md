@@ -26,4 +26,4 @@ icon: chevrons-up-down
 | `multiple` | boolean | no | Allow multiple selections |
 | `nameOverride` | string | no | Override the name in output |
 | `required` | boolean | no | Mark as required |
-| `toggle` | map | no | Option value → names of the sibling fields shown with it, the others being hidden (Decap and Sveltia CMS, single select only), see [Fields that depend on another](/docs/admin/blocks/#fields-that-depend-on-another) |
+| `toggle` | map | no | Option value → names of the sibling fields shown with it, the others being hidden (Decap, Sveltia CMS and CloudCannon, single select only), see [Fields that depend on another](/docs/admin/blocks/#fields-that-depend-on-another) |

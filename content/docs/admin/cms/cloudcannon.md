@@ -48,7 +48,7 @@ It ships with the {{< blank_link link="https://github.com/hugolify/hugolify-temp
 
 ## Group collections
 
-Each group needs a `heading`, and `'*'` stands for every enabled collection that no group names. The same setting orders the collections of the other CMS.
+Each group needs a `heading`, and `'*'` stands for every enabled collection that no group names. The same setting orders the collections of the other CMS, and Sveltia CMS shows the headings too.
 
 {{< alert text="`/config/_default/params.yaml`" state="light" >}}
 

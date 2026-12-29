@@ -301,7 +301,7 @@ Tabs need Sveltia CMS 5.12 or later, and the tabs of a block 5.24 or later, see 
 
 {{< blank_link link="https://sveltiacms.app/docs/field-groups" text="See field groups in Sveltia CMS documentation" >}}
 
-### Dividers
+### Dividers and headings
 
 {{< badge text="New in v2" state="success" >}}
 
@@ -315,6 +315,20 @@ admin:
     - collections: ['*']
     - collections: [menus, config]
 ```
+
+Given a `heading`, a group shows it above its collections, with Sveltia CMS 5.25 or later:
+
+```yaml
+admin:
+  collection_groups:
+    - collections: [pages, indexes]
+    - heading: News
+      collections: [posts, posts_categories, posts_tags]
+    - heading: Settings
+      collections: [menus, config]
+```
+
+The collections no group names come last, below a divider in *Settings*: Sveltia CMS lists the groups with a heading after the other collections, so a group without one goes into the group above it.
 
 {{< button url="/docs/admin/collections/#order-and-group-collections" text="See order and group collections" >}}
 

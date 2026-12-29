@@ -99,12 +99,27 @@ To list every collection in alphabetical order, as v1 did, keep a single group h
 
 | CMS | Result |
 | --- | --- |
-| Sveltia CMS | Order, and a divider between two groups |
+| Sveltia CMS | Order, a divider between two groups, and their heading (5.25 or later) |
 | Decap CMS, Netlify CMS, Static CMS | Order |
 | Pages CMS, Tina | Order |
 | CloudCannon | Groups with their heading, once `collection_groups` is set |
 
-The `heading` is read by CloudCannon only. It requires one on each group, so it keeps its own order until `collection_groups` is set. A Sveltia CMS divider is a plain line, without a label.
+CloudCannon requires a `heading` on each group, so it keeps its own order until `collection_groups` is set. Sveltia CMS shows the heading above the collections of its group, and draws a divider, a plain line without a label, before a group without one. As it lists the collections outside any group first, a group without a heading stays at the top when it comes before the first heading, and below a divider in the group above it when it comes after one. Here *Other* goes under *News*, after a divider:
+
+{{< alert text="`/config/_default/params.yaml`" state="light" >}}
+
+```yml
+admin:
+  collection_groups:
+    - collections: [pages, indexes]
+    - heading: News
+      collections: [posts, posts_categories, posts_tags]
+    - collections: ['*']
+    - heading: Settings
+      collections: [menus, config]
+```
+
+Sveltia CMS 5.24 and older ignore the groups with a heading, and the collections they hold with them: a site pinning one leaves the headings out, see [CMS version](/docs/admin/setup/#cms-version).
 
 ## Enable or disable file creation
 

@@ -175,10 +175,11 @@ Sveltia CMS gets a config of its own, which uses what it reads beyond the others
 - The form of an entry is split into [tabs](/docs/admin/cms/sveltia-cms/#form-tabs), *Content*, *Relations* and *SEO*, set for the whole site or per collection.
 - Each block, each item of a pushes block and the hero get [two tabs](/docs/admin/collections/#tabs-of-a-block), *Content* and *Appearance*.
 - The list of entries of a collection gets a [filter on each taxonomy](/docs/admin/collections/#taxonomy-filters): author, category, tag…
+- A group of collections given a `heading` shows it in the sidebar, as in CloudCannon, see [Order and group collections](/docs/admin/collections/#order-and-group-collections).
 - The *SEO* group is a [native SEO field](/docs/admin/cms/sveltia-cms/#seo-field), with a length bar under the title and the description, and the same `seo` object in the front matter.
 - The toolbar of the markdown editor groups the shortcodes into [menus](/docs/admin/shortcodes/#toolbar-menus), *Media* and *Formatting*.
 
-The front matter does not change: the other CMS keep reading the same content. The fieldsets need Sveltia CMS 5.11, the tabs 5.12 (5.24 for those of the blocks and the hero), the menus 5.13 and the taxonomy filters 5.22, see [CMS version](/docs/admin/setup/#cms-version).
+The front matter does not change: the other CMS keep reading the same content. The fieldsets need Sveltia CMS 5.11, the tabs 5.12 (5.24 for those of the blocks and the hero), the menus 5.13, the taxonomy filters 5.22 and the group headings 5.25, see [CMS version](/docs/admin/setup/#cms-version).
 
 ## Computed values
 

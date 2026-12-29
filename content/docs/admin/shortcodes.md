@@ -20,6 +20,7 @@ Every Hugolify shortcode is enabled by default. To offer fewer, or to add your o
 admin:
   shortcodes:
     enable:
+      - abbr
       - alert
       - alert-block
       - badge
@@ -41,7 +42,7 @@ admin:
 ```
 
 {{< alert-block title="New in v2" state="info" >}}
-The [`icon` shortcode](/docs/shortcodes/icon/) joins the default list. `twitter` becomes `x`, the name of the shortcode in Hugo: rename it in `enable`, in an `editor_components` list and in the menus, the build warns about a `twitter` left there.
+The [`abbr`](/docs/shortcodes/abbr/) and [`icon`](/docs/shortcodes/icon/) shortcodes join the default list. `abbr` needs hugolify-theme v2.92.0: update the theme with the admin, or the build fails on a page using it. `twitter` becomes `x`, the name of the shortcode in Hugo: rename it in `enable`, in an `editor_components` list and in the menus, the build warns about a `twitter` left there.
 {{< /alert-block >}}
 
 ## Disable shortcodes
@@ -73,7 +74,7 @@ admin:
       - name: media
         items: [figure, video, youtube, vimeo, dailymotion, twitch, x, map, qr]
       - name: formatting
-        items: [alert, alert-block, badge, blockquote, details, icon, span_lang]
+        items: [abbr, alert, alert-block, badge, blockquote, details, icon, span_lang]
 ```
 
 The list replaces the default one, and the menus follow its order. Each menu takes:
@@ -173,6 +174,16 @@ layouts/
 | `paired` | With an inner content and a closing tag, held by the `contents` field, like `details` |
 | `positional` | Taking a positional argument rather than named ones, like `twitch` |
 | `selfClosing` | Written self-closed, which shortcodes reading `.Inner` require, like `qr` |
+| `inline` | Used within a sentence, with named arguments only, like `abbr` |
+
+Two more set how Sveltia CMS shows it, Decap and Netlify CMS ignore them:
+
+| Option | Description |
+| --- | --- |
+| `mode` | `block`, the default, shows the form in the text. `dialog` shows a label, which opens the form when clicked: use it with `inline` |
+| `summary` | The label of the `dialog` mode, such as `{{text}}` |
+
+An `inline` shortcode written with an argument that is not one of its fields stays plain text in the editor, so that saving does not drop that argument.
 
 ### CloudCannon
 

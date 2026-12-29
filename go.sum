@@ -16,6 +16,8 @@ github.com/hugolify/hugolify-theme-icons-simple-icons v1.0.0 h1:0G+Ie3TdvgcU9o18
 github.com/hugolify/hugolify-theme-icons-simple-icons v1.0.0/go.mod h1:GGa+ioNHu0t+kINKvqekEtM9nGvycQwQlsRzM1JyCeg=
 github.com/hugolify/hugolify-theme/v2 v2.88.0 h1:cxBU2IHRw1ABUtHV9qLeeIotlq5C8Tpq9K8wBVYMfT0=
 github.com/hugolify/hugolify-theme/v2 v2.88.0/go.mod h1:49bO1E1dltejQfsaP5EYB4dv7oOUDhyWWio9OWK9FAw=
+github.com/hugolify/hugolify-theme/v2 v2.92.0 h1:fXmlE1ltSoc/l5EnT7X4wIKpW0nbmEzOGdKAo6ONE6g=
+github.com/hugolify/hugolify-theme/v2 v2.92.0/go.mod h1:49bO1E1dltejQfsaP5EYB4dv7oOUDhyWWio9OWK9FAw=
 github.com/lucide-icons/lucide v0.265.1-0.20261211185915-bc3f40176b3c h1:1uttnUWPi/sK8wWxkT0GBsXJy3zHQUPpZ/aeLZYz34A=
 github.com/lucide-icons/lucide v0.265.1-0.20261211185915-bc3f40176b3c/go.mod h1:0HX/9u6n25zuV2HgBIuqfMfDktGNXmsvYqL1cOK4aWc=
 github.com/midzer/tobii v3.2.1+incompatible h1:7OzFt5SKgpo1BROxIK6xHY99Odeg6z2pvpfFXOFmdWM=

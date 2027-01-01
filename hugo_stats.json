@@ -2,6 +2,7 @@
   "htmlElements": {
     "tags": [
       "a",
+      "abbr",
       "article",
       "aside",
       "blockquote",
@@ -274,6 +275,7 @@
       "icon-user",
       "icon-users",
       "icon-video",
+      "icon-whole-word",
       "icon-wrench",
       "information",
       "is-lazy",

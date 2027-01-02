@@ -18,11 +18,11 @@ github.com/hugolify/hugolify-theme/v2 v2.92.0 h1:fXmlE1ltSoc/l5EnT7X4wIKpW0nbmEz
 github.com/hugolify/hugolify-theme/v2 v2.92.0/go.mod h1:49bO1E1dltejQfsaP5EYB4dv7oOUDhyWWio9OWK9FAw=
 github.com/lucide-icons/lucide v0.265.1-0.20261231114221-3a60c05e8923 h1:/vZVasGdJkB7Z3uVhOQIk5pj8FOtWY38eapk3zRF4CU=
 github.com/lucide-icons/lucide v0.265.1-0.20261231114221-3a60c05e8923/go.mod h1:0HX/9u6n25zuV2HgBIuqfMfDktGNXmsvYqL1cOK4aWc=
-github.com/midzer/tobii v3.3.1+incompatible h1:fAmz0A/fPTg9CXFLhqAROLwWeqDhFTUEwuME9zz5Q90=
-github.com/midzer/tobii v3.3.1+incompatible/go.mod h1:ByXFkVm8ja2+TXT7L+lfkdEIeHW4IdWdsQO8zJ5mEqA=
+github.com/midzer/tobii v3.4.0+incompatible h1:guPuaMOVPfD+jq+y8yTw1aNR515OcDnbJNAAUDD+pMg=
+github.com/midzer/tobii v3.4.0+incompatible/go.mod h1:ByXFkVm8ja2+TXT7L+lfkdEIeHW4IdWdsQO8zJ5mEqA=
 github.com/orestbida/cookieconsent v3.3.1+incompatible h1:AruYyQlZQV0WHjt/3SoRbnhPVfwwx9qzXVK6Y5oqiIU=
 github.com/orestbida/cookieconsent v3.3.1+incompatible/go.mod h1:8N46VI/40AwvzASJDpiwfbu6zylSzKSDZRUVNmVXLxw=
-github.com/sebousan/hugolify-theme-uncinqify/v2 v2.3.3 h1:75RYpQsen2UQuB8PFAAHdSplWm+ypiwASleNCAlLfH0=
-github.com/sebousan/hugolify-theme-uncinqify/v2 v2.3.3/go.mod h1:yaQRH3lR6W9cOJm0IGFpkzHFyHi/aYaY3IvhaUEx10Q=
+github.com/sebousan/hugolify-theme-uncinqify/v2 v2.3.4 h1:yFpLUtztTeII0mgXgA8a8HQHnLv67gQuVtI2mEj7Wac=
+github.com/sebousan/hugolify-theme-uncinqify/v2 v2.3.4/go.mod h1:yaQRH3lR6W9cOJm0IGFpkzHFyHi/aYaY3IvhaUEx10Q=
 github.com/simple-icons/simple-icons v0.0.0-20260607021030-c3777a7e48a5 h1:KMtcHeiD7TpsH/GQhibbHc1Nd8SB3p2VW6S3lCYk4Vs=
 github.com/simple-icons/simple-icons v0.0.0-20260607021030-c3777a7e48a5/go.mod h1:oOgUUt8yVYOso/wEBi2ojfZP2MU/xxiNccIpaE+jCvE=
